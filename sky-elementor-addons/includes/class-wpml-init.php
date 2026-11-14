@@ -503,6 +503,15 @@ class WPML_Init {
 					],
 				],
 			],
+			'sky-nav-menu' => [
+				'items'  => [
+					'nav_menus' => [
+						'menu_title' => [ esc_html__( 'Nav Menu: Menu Title', 'sky-elementor-addons' ), 'LINE' ],
+						'menu_badge' => [ esc_html__( 'Nav Menu: Badge', 'sky-elementor-addons' ), 'LINE' ],
+						'menu_link' => [ esc_html__( 'Nav Menu: Menu Link', 'sky-elementor-addons' ), 'LINK' ],
+					],
+				],
+			],
 			'sky-naive-carousel' => [
 				'fields' => [
 					'button_text' => [ esc_html__( 'Naive Carousel: Button Text', 'sky-elementor-addons' ), 'LINE' ],

@@ -157,6 +157,7 @@ final class Managers {
 		$modules[] = 'loop-grid';
 		$modules[] = 'loop-carousel';
 		$modules[] = 'momentum-slider';
+		$modules[] = 'nav-menu';
 		$modules[] = 'panel-slider';
 		$modules[] = 'pdf-viewer';
 		$modules[] = 'portion-effect';

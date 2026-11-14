@@ -1,3 +1,8 @@
+= 4.2.0 [14th November 2026] =
+
+* Added: [Nav Menu](https://skyaddons.com/elementor/nav-menu-widget/) widget is now free (Mega Menu remains a Pro feature)
+* Fixed: Theme Builder Single & Archive templates for different post types overriding each other (Thanks to George)
+
 = 4.1.1 [12th October 2026] =
 
 * Fixed: Site crash on sites with many users caused by User Avatar dynamic tag (Thanks to Abdelhadi Touil)

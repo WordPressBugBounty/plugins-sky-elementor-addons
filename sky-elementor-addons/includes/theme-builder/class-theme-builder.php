@@ -344,6 +344,12 @@ class Theme_Builder {
 	private function assign_template( $template ) {
 		$type = get_post_meta( $template->ID, 'wowdevs_theme_builder_type', true );
 
+		// A Single/Archive scoped to another post type must not take the slot —
+		// the router would reject it and the screen would fall back to the theme.
+		if ( ( 'single' === $type || 'archive' === $type ) && ! Template_Router::instance()->fits_screen( $type, $template->ID ) ) {
+			return;
+		}
+
 		switch ( $type ) {
 			case 'header':
 				$this->header_template = $template->ID;

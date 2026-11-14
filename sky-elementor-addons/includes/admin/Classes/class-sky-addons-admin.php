@@ -740,10 +740,10 @@ class Sky_Addons_Admin {
 					'value'        => ! in_array( 'nav-menu', $inactive_widgets ) ? 'on' : 'off',
 					'default'      => 'on',
 					'video_url'    => '#',
-					'content_type' => 'custom',
+					'content_type' => 'custom new',
 					'category'     => 'navigation',
-					'tags'         => 'menu nav navigation header links dropdown',
-					'feature_type' => 'pro',
+					'tags'         => 'menu nav navigation header links dropdown mega megamenu hamburger',
+					'feature_type' => 'free',
 					'demo_url'     => 'https://skyaddons.com/elementor/nav-menu-widget/',
 				],
 				[

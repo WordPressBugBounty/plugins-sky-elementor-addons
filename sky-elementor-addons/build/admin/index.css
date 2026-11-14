@@ -837,6 +837,10 @@ video {
 .sky-addons .hidden {
   display: none;
 }
+.sky-addons .size-4 {
+  width: 1rem;
+  height: 1rem;
+}
 .sky-addons .h-1 {
   height: 0.25rem;
 }
@@ -1050,6 +1054,9 @@ video {
 }
 .sky-addons .flex-shrink-0 {
   flex-shrink: 0;
+}
+.sky-addons .shrink {
+  flex-shrink: 1;
 }
 .sky-addons .shrink-0 {
   flex-shrink: 0;

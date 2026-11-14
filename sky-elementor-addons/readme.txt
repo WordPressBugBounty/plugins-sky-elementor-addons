@@ -1,6 +1,6 @@
 === Sky Addons for Elementor – 160+ Widgets, GSAP Animations, Templates & Theme Builder ===
 Plugin Name: Sky Addons for Elementor
-Version: 4.1.1
+Version: 4.2.0
 Author: wowDevs
 Author URI: https://wowdevs.com/
 Contributors: wowdevs, bdkoder, mizan42047
@@ -9,7 +9,7 @@ Donate link: https://skyaddons.com/pricing/
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.1.1
+Stable tag: 4.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,6 +22,8 @@ Sky Addons is a powerful Elementor addon with a GSAP animation builder, 160+ wid
 Build stunning, animated, mobile-ready websites in minutes, no coding required.
 
 https://youtu.be/x_9OuU2K-Ig
+
+https://youtu.be/vXGWxIYjbzU
 
 **🔥🔥 🚀 Why Choose Sky Addons?**
 ✅ **GSAP Animation Builder** for Elementor widgets & sections
@@ -348,6 +350,11 @@ Development happens on GitHub:
 23. Every demo page is a real page built with Sky Addons, and every one of them can be imported and edited.
 
 == Changelog ==
+
+= 4.2.0 [14th November 2026] =
+
+* Added: [Nav Menu](https://skyaddons.com/elementor/nav-menu-widget/) widget is now free (Mega Menu remains a Pro feature)
+* Fixed: Theme Builder Single & Archive templates for different post types overriding each other (Thanks to George)
 
 = 4.1.1 [12th October 2026] =
 

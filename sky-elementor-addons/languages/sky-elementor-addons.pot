@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sky Addons for Elementor 4.1.1\n"
+"Project-Id-Version: Sky Addons for Elementor 4.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sky-elementor-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-12T11:48:19+00:00\n"
+"POT-Creation-Date: 2026-11-14T13:29:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sky-elementor-addons\n"
@@ -298,6 +298,7 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:542
 #: modules/slinky-menu/widgets/slinky-menu.php:90
 #: modules/stellar-slider/widgets/stellar-slider.php:630
+#: modules/sticky/module.php:74
 #: modules/table/widgets/table.php:1065
 #: modules/video-player/widgets/video-player.php:461
 msgid "Settings"
@@ -508,6 +509,9 @@ msgid "Image Accordion"
 msgstr ""
 
 #: includes/admin/Classes/class-sky-addons-admin.php:738
+#: modules/nav-menu/module.info.php:8
+#: modules/nav-menu/widgets/nav-menu.php:28
+#: modules/nav-menu/widgets/nav-menu.php:432
 msgid "Nav Menu"
 msgstr ""
 
@@ -1087,8 +1091,7 @@ msgstr ""
 
 #: includes/admin/Classes/class-sky-addons-admin.php:2061
 #: modules/sticky/module.info.php:7
-#: modules/sticky/module.php:53
-#: modules/sticky/module.php:64
+#: modules/sticky/module.php:45
 #: modules/table-of-contents/widgets/table-of-contents.php:385
 msgid "Sticky"
 msgstr ""
@@ -1459,7 +1462,7 @@ msgstr ""
 #: modules/stellar-slider/widgets/stellar-slider.php:222
 #: modules/stellar-slider/widgets/stellar-slider.php:262
 #: modules/stellar-slider/widgets/stellar-slider.php:855
-#: modules/sticky/module.php:173
+#: modules/sticky/module.php:228
 #: modules/table/widgets/table.php:324
 #: modules/table/widgets/table.php:644
 #: modules/table/widgets/table.php:940
@@ -2045,72 +2048,84 @@ msgstr ""
 msgid "Momentum Slider: Slider Link"
 msgstr ""
 
-#: includes/class-wpml-init.php:508
+#: includes/class-wpml-init.php:509
+msgid "Nav Menu: Menu Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:510
+msgid "Nav Menu: Badge"
+msgstr ""
+
+#: includes/class-wpml-init.php:511
+msgid "Nav Menu: Menu Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:517
 msgid "Naive Carousel: Button Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:513
+#: includes/class-wpml-init.php:522
 msgid "Naive List: Button Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:518
+#: includes/class-wpml-init.php:527
 msgid "Ultra Carousel: Button Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:523
+#: includes/class-wpml-init.php:532
 msgid "Ultra Grid: Button Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:528
+#: includes/class-wpml-init.php:537
 msgid "Stellar Blog Slider: Read More Button Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:533
+#: includes/class-wpml-init.php:542
 msgid "Panel Slider: Button Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:537
+#: includes/class-wpml-init.php:546
 msgid "Panel Slider: Title"
 msgstr ""
 
-#: includes/class-wpml-init.php:538
+#: includes/class-wpml-init.php:547
 msgid "Panel Slider: Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:539
+#: includes/class-wpml-init.php:548
 msgid "Panel Slider: Link"
 msgstr ""
 
-#: includes/class-wpml-init.php:545
+#: includes/class-wpml-init.php:554
 #: includes/wpml/class-wpml-social-icons.php:48
 msgid "Social Icons: Custom Separator"
 msgstr ""
 
-#: includes/class-wpml-init.php:550
+#: includes/class-wpml-init.php:559
 #: includes/wpml/class-wpml-team-member.php:41
 msgid "Team Member: Name"
 msgstr ""
 
-#: includes/class-wpml-init.php:551
+#: includes/class-wpml-init.php:560
 #: includes/wpml/class-wpml-team-member.php:43
 msgid "Team Member: Job Title"
 msgstr ""
 
-#: includes/class-wpml-init.php:552
+#: includes/class-wpml-init.php:561
 #: includes/wpml/class-wpml-team-member.php:45
 msgid "Team Member: Short Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:553
+#: includes/class-wpml-init.php:562
 #: includes/wpml/class-wpml-team-member.php:47
 msgid "Team Member: Button Text"
 msgstr ""
 
-#: includes/class-wpml-init.php:554
+#: includes/class-wpml-init.php:563
 msgid "Team Member: Link"
 msgstr ""
 
-#: includes/class-wpml-init.php:559
+#: includes/class-wpml-init.php:568
 msgid "Table: Table Rows"
 msgstr ""
 
@@ -2215,13 +2230,15 @@ msgstr ""
 #: modules/info-box/widgets/info-box.php:567
 #: modules/logo-carousel/widgets/logo-carousel.php:418
 #: modules/logo-grid/widgets/logo-grid.php:334
+#: modules/nav-menu/widgets/nav-menu.php:712
+#: modules/nav-menu/widgets/nav-menu.php:827
 #: modules/reading-progress/widgets/reading-progress.php:251
 #: modules/review-carousel/widgets/review-carousel.php:814
 #: modules/review/widgets/review.php:405
 #: modules/step-flow/widgets/step-flow.php:329
 #: modules/step-flow/widgets/step-flow.php:761
 #: modules/step-flow/widgets/step-flow.php:1198
-#: modules/sticky/module.php:114
+#: modules/sticky/module.php:125
 #: modules/team-member-carousel/widgets/team-member-carousel.php:1315
 #: modules/team-member/widgets/team-member.php:967
 #: modules/video-player/widgets/video-player.php:2288
@@ -3107,6 +3124,8 @@ msgstr ""
 #: modules/gravity-forms/widgets/gravity-forms.php:459
 #: modules/logo-carousel/widgets/logo-carousel.php:304
 #: modules/loop-grid/widgets/loop-grid.php:251
+#: modules/nav-menu/widgets/nav-menu.php:180
+#: modules/nav-menu/widgets/nav-menu.php:407
 #: modules/portion-effect/widgets/portion-effect.php:217
 #: modules/portion-effect/widgets/portion-effect.php:230
 #: modules/portion-effect/widgets/portion-effect.php:351
@@ -3130,6 +3149,8 @@ msgstr ""
 #: modules/gravity-forms/widgets/gravity-forms.php:460
 #: modules/logo-carousel/widgets/logo-carousel.php:305
 #: modules/loop-grid/widgets/loop-grid.php:250
+#: modules/nav-menu/widgets/nav-menu.php:181
+#: modules/nav-menu/widgets/nav-menu.php:408
 #: modules/portion-effect/widgets/portion-effect.php:218
 #: modules/portion-effect/widgets/portion-effect.php:231
 #: modules/portion-effect/widgets/portion-effect.php:352
@@ -3256,6 +3277,7 @@ msgstr ""
 #: modules/logo-carousel/widgets/logo-carousel.php:285
 #: modules/logo-grid/widgets/logo-grid.php:118
 #: modules/momentum-slider/widgets/momentum-slider.php:191
+#: modules/nav-menu/widgets/nav-menu.php:127
 #: modules/panel-slider/widgets/panel-slider.php:177
 #: modules/social-icons/widgets/social-icons.php:150
 #: modules/stellar-slider/widgets/stellar-slider.php:465
@@ -3996,6 +4018,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1146
 #: modules/momentum-slider/widgets/momentum-slider.php:1328
 #: modules/momentum-slider/widgets/momentum-slider.php:1554
+#: modules/nav-menu/widgets/nav-menu.php:694
+#: modules/nav-menu/widgets/nav-menu.php:1238
 #: modules/pdf-viewer/widgets/pdf-viewer.php:154
 #: modules/portion-effect/widgets/portion-effect.php:135
 #: modules/portion-effect/widgets/portion-effect.php:480
@@ -4371,6 +4395,7 @@ msgstr ""
 #: modules/content-switcher/widgets/content-switcher.php:159
 #: modules/loop-carousel/widgets/loop-carousel.php:89
 #: modules/loop-grid/widgets/loop-grid.php:106
+#: modules/nav-menu/widgets/nav-menu.php:189
 msgid "Select Template"
 msgstr ""
 
@@ -4379,6 +4404,8 @@ msgid "AE Plugin Not Installed"
 msgstr ""
 
 #: includes/functions.php:553
+#: modules/nav-menu/widgets/nav-menu.php:87
+#: modules/nav-menu/widgets/nav-menu.php:1427
 #: modules/slinky-menu/widgets/slinky-menu.php:78
 msgid "Select Menu"
 msgstr ""
@@ -4902,6 +4929,7 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:344
 #: modules/naive-carousel/widgets/naive-carousel.php:83
 #: modules/naive-list/widgets/naive-list.php:72
+#: modules/nav-menu/widgets/nav-menu.php:67
 #: modules/portion-effect/widgets/portion-effect.php:67
 #: modules/post-list/widgets/post-list.php:72
 #: modules/review-carousel/widgets/review-carousel.php:78
@@ -5088,6 +5116,7 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:767
 #: modules/naive-carousel/widgets/naive-carousel.php:361
 #: modules/naive-list/widgets/naive-list.php:407
+#: modules/nav-menu/widgets/nav-menu.php:141
 #: modules/panel-slider/widgets/panel-slider.php:458
 #: modules/pdf-viewer/widgets/pdf-viewer.php:342
 #: modules/pdf-viewer/widgets/pdf-viewer.php:679
@@ -5353,6 +5382,8 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:646
 #: modules/naive-list/widgets/naive-list.php:497
 #: modules/naive-list/widgets/naive-list.php:670
+#: modules/nav-menu/widgets/nav-menu.php:571
+#: modules/nav-menu/widgets/nav-menu.php:1055
 #: modules/panel-slider/widgets/panel-slider.php:889
 #: modules/pdf-viewer/widgets/pdf-viewer.php:432
 #: modules/pdf-viewer/widgets/pdf-viewer.php:509
@@ -5507,6 +5538,12 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:654
 #: modules/naive-list/widgets/naive-list.php:523
 #: modules/naive-list/widgets/naive-list.php:678
+#: modules/nav-menu/widgets/nav-menu.php:579
+#: modules/nav-menu/widgets/nav-menu.php:765
+#: modules/nav-menu/widgets/nav-menu.php:877
+#: modules/nav-menu/widgets/nav-menu.php:943
+#: modules/nav-menu/widgets/nav-menu.php:1063
+#: modules/nav-menu/widgets/nav-menu.php:1167
 #: modules/ninja-forms/widgets/ninja-forms.php:179
 #: modules/ninja-forms/widgets/ninja-forms.php:550
 #: modules/ninja-forms/widgets/ninja-forms.php:700
@@ -5552,7 +5589,7 @@ msgstr ""
 #: modules/stellar-slider/widgets/stellar-slider.php:2751
 #: modules/step-flow/widgets/step-flow.php:459
 #: modules/step-flow/widgets/step-flow.php:912
-#: modules/sticky/module.php:260
+#: modules/sticky/module.php:412
 #: modules/table-of-contents/widgets/table-of-contents.php:523
 #: modules/table-of-contents/widgets/table-of-contents.php:628
 #: modules/table-of-contents/widgets/table-of-contents.php:1006
@@ -5738,6 +5775,17 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:559
 #: modules/naive-list/widgets/naive-list.php:555
 #: modules/naive-list/widgets/naive-list.php:583
+#: modules/nav-menu/widgets/nav-menu.php:490
+#: modules/nav-menu/widgets/nav-menu.php:560
+#: modules/nav-menu/widgets/nav-menu.php:612
+#: modules/nav-menu/widgets/nav-menu.php:657
+#: modules/nav-menu/widgets/nav-menu.php:746
+#: modules/nav-menu/widgets/nav-menu.php:859
+#: modules/nav-menu/widgets/nav-menu.php:921
+#: modules/nav-menu/widgets/nav-menu.php:1096
+#: modules/nav-menu/widgets/nav-menu.php:1144
+#: modules/nav-menu/widgets/nav-menu.php:1268
+#: modules/nav-menu/widgets/nav-menu.php:1310
 #: modules/panel-slider/widgets/panel-slider.php:595
 #: modules/panel-slider/widgets/panel-slider.php:637
 #: modules/panel-slider/widgets/panel-slider.php:662
@@ -5948,6 +5996,10 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:569
 #: modules/naive-list/widgets/naive-list.php:565
 #: modules/naive-list/widgets/naive-list.php:593
+#: modules/nav-menu/widgets/nav-menu.php:757
+#: modules/nav-menu/widgets/nav-menu.php:869
+#: modules/nav-menu/widgets/nav-menu.php:1115
+#: modules/nav-menu/widgets/nav-menu.php:1189
 #: modules/panel-slider/widgets/panel-slider.php:949
 #: modules/panel-slider/widgets/panel-slider.php:1023
 #: modules/pdf-viewer/widgets/pdf-viewer.php:453
@@ -6066,6 +6118,9 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1726
 #: modules/naive-carousel/widgets/naive-carousel.php:551
 #: modules/naive-list/widgets/naive-list.php:575
+#: modules/nav-menu/widgets/nav-menu.php:593
+#: modules/nav-menu/widgets/nav-menu.php:1125
+#: modules/nav-menu/widgets/nav-menu.php:1400
 #: modules/ninja-forms/widgets/ninja-forms.php:602
 #: modules/panel-slider/widgets/panel-slider.php:654
 #: modules/panel-slider/widgets/panel-slider.php:959
@@ -6171,6 +6226,9 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1754
 #: modules/naive-carousel/widgets/naive-carousel.php:577
 #: modules/naive-list/widgets/naive-list.php:601
+#: modules/nav-menu/widgets/nav-menu.php:622
+#: modules/nav-menu/widgets/nav-menu.php:667
+#: modules/nav-menu/widgets/nav-menu.php:1153
 #: modules/ninja-forms/widgets/ninja-forms.php:631
 #: modules/panel-slider/widgets/panel-slider.php:987
 #: modules/pdf-viewer/widgets/pdf-viewer.php:883
@@ -6220,6 +6278,7 @@ msgstr ""
 #: modules/content-switcher/widgets/content-switcher.php:723
 #: modules/fancy-testimonial/widgets/fancy-testimonial.php:949
 #: modules/fellow-slider/widgets/fellow-slider.php:740
+#: modules/nav-menu/widgets/nav-menu.php:638
 #: modules/panel-slider/widgets/panel-slider.php:692
 #: modules/review-carousel/widgets/review-carousel.php:675
 #: modules/review-carousel/widgets/review-carousel.php:1137
@@ -6298,6 +6357,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:996
 #: modules/momentum-slider/widgets/momentum-slider.php:1072
 #: modules/momentum-slider/widgets/momentum-slider.php:1129
+#: modules/nav-menu/widgets/nav-menu.php:501
+#: modules/nav-menu/widgets/nav-menu.php:901
 #: modules/panel-slider/widgets/panel-slider.php:771
 #: modules/panel-slider/widgets/panel-slider.php:837
 #: modules/panel-slider/widgets/panel-slider.php:880
@@ -6405,6 +6466,8 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:1131
 #: modules/momentum-slider/widgets/momentum-slider.php:1207
 #: modules/momentum-slider/widgets/momentum-slider.php:1284
+#: modules/nav-menu/widgets/nav-menu.php:1106
+#: modules/nav-menu/widgets/nav-menu.php:1180
 #: modules/panel-slider/widgets/panel-slider.php:780
 #: modules/panel-slider/widgets/panel-slider.php:846
 #: modules/panel-slider/widgets/panel-slider.php:940
@@ -6538,6 +6601,13 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:633
 #: modules/naive-list/widgets/naive-list.php:472
 #: modules/naive-list/widgets/naive-list.php:657
+#: modules/nav-menu/widgets/nav-menu.php:509
+#: modules/nav-menu/widgets/nav-menu.php:733
+#: modules/nav-menu/widgets/nav-menu.php:846
+#: modules/nav-menu/widgets/nav-menu.php:931
+#: modules/nav-menu/widgets/nav-menu.php:1024
+#: modules/nav-menu/widgets/nav-menu.php:1255
+#: modules/nav-menu/widgets/nav-menu.php:1321
 #: modules/ninja-forms/widgets/ninja-forms.php:135
 #: modules/ninja-forms/widgets/ninja-forms.php:386
 #: modules/ninja-forms/widgets/ninja-forms.php:519
@@ -6573,7 +6643,7 @@ msgstr ""
 #: modules/stellar-slider/widgets/stellar-slider.php:2590
 #: modules/step-flow/widgets/step-flow.php:438
 #: modules/step-flow/widgets/step-flow.php:870
-#: modules/sticky/module.php:239
+#: modules/sticky/module.php:387
 #: modules/table-of-contents/widgets/table-of-contents.php:503
 #: modules/table-of-contents/widgets/table-of-contents.php:571
 #: modules/table/widgets/table.php:1374
@@ -6675,6 +6745,9 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1675
 #: modules/naive-carousel/widgets/naive-carousel.php:523
 #: modules/naive-list/widgets/naive-list.php:547
+#: modules/nav-menu/widgets/nav-menu.php:541
+#: modules/nav-menu/widgets/nav-menu.php:1077
+#: modules/nav-menu/widgets/nav-menu.php:1381
 #: modules/ninja-forms/widgets/ninja-forms.php:250
 #: modules/ninja-forms/widgets/ninja-forms.php:573
 #: modules/panel-slider/widgets/panel-slider.php:629
@@ -6819,6 +6892,8 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:1094
 #: modules/momentum-slider/widgets/momentum-slider.php:893
 #: modules/momentum-slider/widgets/momentum-slider.php:1593
+#: modules/nav-menu/widgets/nav-menu.php:1388
+#: modules/nav-menu/widgets/nav-menu.php:1406
 #: modules/pdf-viewer/widgets/pdf-viewer.php:713
 #: modules/post-comments/widgets/post-comments.php:175
 #: modules/post-comments/widgets/post-comments.php:451
@@ -6886,6 +6961,7 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:856
 #: modules/mate-slider/widgets/mate-slider.php:967
 #: modules/momentum-slider/widgets/momentum-slider.php:1636
+#: modules/nav-menu/widgets/nav-menu.php:1036
 #: modules/pdf-viewer/widgets/pdf-viewer.php:691
 #: modules/reading-progress/widgets/reading-progress.php:81
 #: modules/review-carousel/widgets/review-carousel.php:1394
@@ -6956,6 +7032,8 @@ msgstr ""
 #: modules/naive-list/widgets/naive-list.php:745
 #: modules/naive-list/widgets/naive-list.php:781
 #: modules/naive-list/widgets/naive-list.php:847
+#: modules/nav-menu/widgets/nav-menu.php:471
+#: modules/nav-menu/widgets/nav-menu.php:955
 #: modules/pdf-viewer/widgets/pdf-viewer.php:728
 #: modules/post-list/widgets/post-list.php:682
 #: modules/post-list/widgets/post-list.php:734
@@ -7039,6 +7117,8 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:173
 #: modules/naive-carousel/widgets/naive-carousel.php:137
 #: modules/naive-list/widgets/naive-list.php:174
+#: modules/nav-menu/widgets/nav-menu.php:440
+#: modules/nav-menu/widgets/nav-menu.php:991
 #: modules/post-list/widgets/post-list.php:153
 #: modules/review-carousel/widgets/review-carousel.php:482
 #: modules/review/widgets/review.php:142
@@ -7105,6 +7185,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:505
 #: modules/naive-carousel/widgets/naive-carousel.php:141
 #: modules/naive-list/widgets/naive-list.php:178
+#: modules/nav-menu/widgets/nav-menu.php:444
+#: modules/nav-menu/widgets/nav-menu.php:996
 #: modules/ninja-forms/widgets/ninja-forms.php:479
 #: modules/panel-slider/widgets/panel-slider.php:331
 #: modules/portion-effect/widgets/portion-effect.php:171
@@ -7184,6 +7266,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:509
 #: modules/naive-carousel/widgets/naive-carousel.php:145
 #: modules/naive-list/widgets/naive-list.php:182
+#: modules/nav-menu/widgets/nav-menu.php:448
+#: modules/nav-menu/widgets/nav-menu.php:1000
 #: modules/ninja-forms/widgets/ninja-forms.php:483
 #: modules/panel-slider/widgets/panel-slider.php:335
 #: modules/post-list/widgets/post-list.php:161
@@ -7256,6 +7340,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:513
 #: modules/naive-carousel/widgets/naive-carousel.php:149
 #: modules/naive-list/widgets/naive-list.php:186
+#: modules/nav-menu/widgets/nav-menu.php:452
+#: modules/nav-menu/widgets/nav-menu.php:1004
 #: modules/ninja-forms/widgets/ninja-forms.php:487
 #: modules/panel-slider/widgets/panel-slider.php:339
 #: modules/post-list/widgets/post-list.php:165
@@ -7444,7 +7530,7 @@ msgstr ""
 #: modules/reading-progress/widgets/reading-progress.php:104
 #: modules/review/widgets/review.php:114
 #: modules/stellar-slider/widgets/stellar-slider.php:1041
-#: modules/sticky/module.php:102
+#: modules/sticky/module.php:108
 #: modules/table/widgets/table.php:486
 #: modules/table/widgets/table.php:893
 #: modules/team-member-carousel/widgets/team-member-carousel.php:238
@@ -7473,7 +7559,7 @@ msgstr ""
 #: modules/panel-slider/widgets/panel-slider.php:305
 #: modules/reading-progress/widgets/reading-progress.php:105
 #: modules/stellar-slider/widgets/stellar-slider.php:1049
-#: modules/sticky/module.php:103
+#: modules/sticky/module.php:112
 #: modules/table/widgets/table.php:490
 #: modules/table/widgets/table.php:897
 #: modules/team-member-carousel/widgets/team-member-carousel.php:729
@@ -8365,6 +8451,7 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:785
 #: modules/naive-carousel/widgets/naive-carousel.php:394
 #: modules/naive-list/widgets/naive-list.php:440
+#: modules/nav-menu/widgets/nav-menu.php:521
 #: modules/panel-slider/widgets/panel-slider.php:491
 #: modules/pdf-viewer/widgets/pdf-viewer.php:375
 #: modules/stellar-slider/widgets/stellar-slider.php:1606
@@ -8654,6 +8741,12 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1060
 #: modules/momentum-slider/widgets/momentum-slider.php:1164
 #: modules/momentum-slider/widgets/momentum-slider.php:1233
+#: modules/nav-menu/widgets/nav-menu.php:548
+#: modules/nav-menu/widgets/nav-menu.php:600
+#: modules/nav-menu/widgets/nav-menu.php:645
+#: modules/nav-menu/widgets/nav-menu.php:909
+#: modules/nav-menu/widgets/nav-menu.php:1084
+#: modules/nav-menu/widgets/nav-menu.php:1132
 #: modules/ninja-forms/widgets/ninja-forms.php:216
 #: modules/ninja-forms/widgets/ninja-forms.php:580
 #: modules/ninja-forms/widgets/ninja-forms.php:609
@@ -8762,6 +8855,7 @@ msgstr ""
 #: modules/info-box/widgets/info-box.php:1321
 #: modules/logo-carousel/widgets/logo-carousel.php:403
 #: modules/logo-grid/widgets/logo-grid.php:319
+#: modules/nav-menu/widgets/nav-menu.php:1197
 #: modules/panel-slider/widgets/panel-slider.php:1031
 #: modules/pdf-viewer/widgets/pdf-viewer.php:927
 #: modules/team-member-carousel/widgets/team-member-carousel.php:2263
@@ -8820,7 +8914,7 @@ msgstr ""
 #: modules/reveal-effects/module.php:48
 #: modules/ripples-effect/module.php:47
 #: modules/simple-parallax/module.php:48
-#: modules/sticky/module.php:78
+#: modules/sticky/module.php:61
 #: modules/tilt-effect/module.php:48
 msgid "Enable"
 msgstr ""
@@ -9628,6 +9722,7 @@ msgstr ""
 
 #: modules/card/widgets/card.php:216
 #: modules/card/widgets/card.php:778
+#: modules/nav-menu/widgets/nav-menu.php:150
 #: modules/step-flow/widgets/step-flow.php:750
 #: modules/table/widgets/table.php:552
 #: modules/table/widgets/table.php:2054
@@ -10358,6 +10453,8 @@ msgstr ""
 
 #: modules/equal-height/module.php:89
 #: modules/gradient-text/module.php:61
+#: modules/nav-menu/widgets/nav-menu.php:320
+#: modules/nav-menu/widgets/nav-menu.php:329
 #: modules/reveal-effects/module.php:307
 msgid "Custom Selector"
 msgstr ""
@@ -10379,12 +10476,12 @@ msgid "Min-Height"
 msgstr ""
 
 #: modules/equal-height/module.php:122
-#: modules/sticky/module.php:201
+#: modules/sticky/module.php:291
 msgid "Disable on Tablet"
 msgstr ""
 
 #: modules/equal-height/module.php:136
-#: modules/sticky/module.php:213
+#: modules/sticky/module.php:303
 msgid "Disable on Mobile"
 msgstr ""
 
@@ -11502,6 +11599,7 @@ msgstr ""
 #: modules/generic-grid/widgets/generic-grid.php:707
 #: modules/generic-grid/widgets/generic-grid.php:754
 #: modules/reading-progress/widgets/reading-progress.php:184
+#: modules/sticky/module.php:92
 #: modules/video-player/widgets/video-player.php:951
 #: modules/video-player/widgets/video-player.php:2262
 #: modules/whatsapp-button/widgets/whatsapp-button.php:677
@@ -11729,6 +11827,7 @@ msgstr ""
 #: modules/glory-slider/widgets/glory-slider.php:955
 #: modules/info-box/widgets/info-box.php:465
 #: modules/momentum-slider/widgets/momentum-slider.php:1654
+#: modules/nav-menu/widgets/nav-menu.php:1367
 #: modules/reading-progress/widgets/reading-progress.php:472
 #: modules/social-icons/widgets/social-icons.php:795
 #: modules/stellar-slider/widgets/stellar-slider.php:1961
@@ -12176,7 +12275,7 @@ msgid "Max Width"
 msgstr ""
 
 #: modules/grid-canvas/module.php:378
-#: modules/sticky/module.php:187
+#: modules/sticky/module.php:164
 #: modules/table-of-contents/widgets/table-of-contents.php:455
 #: modules/whatsapp-button/widgets/whatsapp-button.php:779
 msgid "Z-Index"
@@ -12424,6 +12523,7 @@ msgid "How long the entry animation takes to complete in milliseconds."
 msgstr ""
 
 #: modules/image-compare/widgets/image-compare.php:670
+#: modules/nav-menu/widgets/nav-menu.php:1287
 #: modules/team-member-carousel/widgets/team-member-carousel.php:1160
 #: modules/team-member/widgets/team-member.php:816
 msgid "Overlay Color"
@@ -12686,6 +12786,7 @@ msgid "Media File"
 msgstr ""
 
 #: modules/logo-carousel/widgets/logo-carousel.php:291
+#: modules/nav-menu/widgets/nav-menu.php:358
 msgid "Custom URL"
 msgstr ""
 
@@ -12835,6 +12936,7 @@ msgstr ""
 #: modules/loop-carousel/widgets/loop-carousel.php:90
 #: modules/loop-grid/widgets/loop-grid.php:107
 #: modules/loop-grid/widgets/loop-grid.php:211
+#: modules/nav-menu/widgets/nav-menu.php:190
 msgid "Type and select template"
 msgstr ""
 
@@ -12942,6 +13044,7 @@ msgid "Alternate Template"
 msgstr ""
 
 #: modules/loop-grid/widgets/loop-grid.php:386
+#: modules/nav-menu/widgets/nav-menu.php:1534
 msgid "Template not found or empty."
 msgstr ""
 
@@ -13215,6 +13318,302 @@ msgstr ""
 msgid "Show Read More"
 msgstr ""
 
+#: modules/nav-menu/widgets/nav-menu.php:74
+msgid "Menu Type"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:78
+msgid "Dynamic Menu (WordPress)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:79
+msgid "Custom Menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:98
+msgid "Sub Menu Open Speed"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:99
+msgid "Speed of the sub menu animation."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:102
+msgid "Slow"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:103
+msgid "Medium"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:104
+msgid "Fast"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:116
+msgid "Menu Title"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:120
+msgid "Enter menu item title"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:134
+msgid "Enter menu link URL"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:154
+msgid "New, Sale, -20%"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:155
+msgid "Optional label shown next to the menu title."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:162
+msgid "Menu Level"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:164
+msgid "Level 1 = Main menu, Level 2 = Dropdown, Level 3 = Sub-dropdown"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:166
+msgid "Level 1 (Main Menu)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:167
+msgid "Level 2 (Dropdown)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:168
+msgid "Level 3 (Sub-dropdown)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:177
+msgid "Dynamic Content?"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:193
+msgid "Select an Elementor template to display as the dropdown panel for this item. Replaces child items."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:206
+msgid "Panel Layout"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:210
+msgid "Dropdown (under item)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:211
+msgid "Centered under item"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:212
+msgid "Full Width (nav bar)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:213
+msgid "Header Container"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:215
+msgid "How the template panel is positioned. Full Width spans the nav itself; Header Container lines the panel up with the header's own container, like the logo and the menu row."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:225
+#: modules/nav-menu/widgets/nav-menu.php:797
+msgid "Panel Width"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:242
+msgid "Overrides the shared Panel Width in the Style tab. Leave empty to use it."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:260
+msgid "Menu Items"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:265
+msgid "Set Level 1 for main items, Level 2 for dropdowns, Level 3 for sub-dropdowns."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:268
+msgid "Home"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:273
+msgid "About"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:278
+msgid "Services"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:283
+msgid "Web Design"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:288
+msgid "Web Development"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:293
+msgid "Contact"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:307
+msgid "Hamburger Menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:315
+msgid "Trigger Source"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:319
+msgid "Built-in Hamburger"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:322
+msgid "Choose what opens the menu panel. Custom Selector hides the built-in hamburger button."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:333
+msgid "Any element matching this CSS selector opens the menu panel on click."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:341
+#: modules/nav-menu/widgets/nav-menu.php:1762
+msgid "Menu Logo"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:353
+msgid "Logo link"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:357
+msgid "Default (Home Page)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:366
+msgid " Custom Link"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:380
+msgid "Open Icon"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:405
+msgid "Remove Parent Link"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:415
+msgid "Responsive Breakpoint"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:419
+msgid "Desktop"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:420
+msgid "Tablet"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:421
+msgid "Mobile"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:423
+msgid "Below this breakpoint the horizontal menu collapses to the panel. Uses your Elementor breakpoint values."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:686
+msgid "Dropdown"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:721
+msgid "Gap between the menu bar and the dropdown. The gap stays hoverable, so the dropdown does not close on the way to it."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:779
+msgid "Mega Menu Panel"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:789
+msgid "Styles applied to items with \"Dynamic Content?\" enabled."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:836
+msgid "Gap between the menu bar and the panel. The gap stays hoverable, so the panel does not close on the way to it."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:891
+msgid "Menu Badge"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:974
+msgid "Hamburger Button"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:983
+msgid "Notice: Please select tablet/mobile responsive mode to see the hamburger button preview."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1221
+msgid "Off-Canvas Panel"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1230
+msgid "The panel sits off-screen until it is opened. Switch to tablet/mobile mode and open it with the hamburger button to preview these styles."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1299
+#: modules/whatsapp-button/widgets/whatsapp-button.php:1172
+msgid "Header"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1333
+#: modules/post-comments/widgets/post-comments.php:212
+#: modules/stellar-slider/widgets/stellar-slider.php:1259
+#: modules/table/widgets/table.php:1240
+msgid "Divider Color"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1344
+msgid "Logo Width"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1358
+#: modules/video-player/widgets/video-player.php:1017
+#: modules/video-player/widgets/video-player.php:2653
+msgid "Close Button"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1631
+msgid "Please add at least one menu item!"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1650
+msgid "Please select a Menu!"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1689
+msgid "Open menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1751
+msgid "Menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1773
+msgid "Close menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1783
+msgid "Mobile menu"
+msgstr ""
+
 #. translators: 1: plugin link, 2: user display name
 #: modules/ninja-forms/widgets/ninja-forms.php:69
 msgid "Hello %2$s! It looks like %1$s is not installed or activated on your site. Please install and activate it to use this widget."
@@ -13422,7 +13821,7 @@ msgid "Animation & Hover"
 msgstr ""
 
 #: modules/portion-effect/widgets/portion-effect.php:214
-#: modules/sticky/module.php:169
+#: modules/sticky/module.php:224
 #: traits/global-widget-controls.php:814
 msgid "Entrance Animation"
 msgstr ""
@@ -13586,12 +13985,6 @@ msgstr ""
 
 #: modules/post-comments/widgets/post-comments.php:167
 msgid "Comments Title"
-msgstr ""
-
-#: modules/post-comments/widgets/post-comments.php:212
-#: modules/stellar-slider/widgets/stellar-slider.php:1259
-#: modules/table/widgets/table.php:1240
-msgid "Divider Color"
 msgstr ""
 
 #: modules/post-comments/widgets/post-comments.php:223
@@ -14224,6 +14617,7 @@ msgid "Dim Opacity"
 msgstr ""
 
 #: modules/stellar-slider/widgets/stellar-slider.php:119
+#: modules/sticky/module.php:366
 #: modules/ultra-grid/widgets/ultra-grid.php:96
 msgid "Min Height"
 msgstr ""
@@ -14424,6 +14818,7 @@ msgid "Stroke Color"
 msgstr ""
 
 #: modules/step-flow/widgets/step-flow.php:1139
+#: modules/sticky/module.php:317
 #: modules/table-of-contents/widgets/table-of-contents.php:80
 #: modules/table/widgets/table.php:386
 #: modules/table/widgets/table.php:706
@@ -14442,48 +14837,92 @@ msgstr ""
 msgid "Offset Left"
 msgstr ""
 
-#: modules/sticky/module.php:89
+#: modules/sticky/module.php:83
 msgid "Note: Runs on the frontend only (disabled in the editor so you can keep editing). If you use this, avoid Elementor Pro's own sticky on the same element to prevent conflicts."
 msgstr ""
 
-#: modules/sticky/module.php:98
+#: modules/sticky/module.php:102
 msgid "Stick To"
 msgstr ""
 
-#: modules/sticky/module.php:128
+#: modules/sticky/module.php:139
 msgid "Gap from the edge of the viewport while stuck."
 msgstr ""
 
-#: modules/sticky/module.php:138
+#: modules/sticky/module.php:149
 msgid "Stick Until"
 msgstr ""
 
-#: modules/sticky/module.php:143
+#: modules/sticky/module.php:154
 msgid "ID of the element where it unsticks — just the ID, no # (e.g. footer). Leave empty to stick to the bottom of the page."
 msgstr ""
 
-#: modules/sticky/module.php:156
-msgid "Show on Scroll Up"
-msgstr ""
-
-#: modules/sticky/module.php:159
-msgid "Hide the sticky element while scrolling down, slide it back in when scrolling up."
-msgstr ""
-
-#: modules/sticky/module.php:174
-msgid "Slide In"
-msgstr ""
-
-#: modules/sticky/module.php:175
-msgid "Fade In"
+#: modules/sticky/module.php:167
+msgid "Stacking order while stuck — raise it if the sticky element slips behind other elements."
 msgstr ""
 
 #: modules/sticky/module.php:177
+msgid "Scroll Effects"
+msgstr ""
+
+#: modules/sticky/module.php:187
+msgid "Apply Styles After"
+msgstr ""
+
+#: modules/sticky/module.php:201
+msgid "How far to scroll past the stick point before the Style tab › Sticky styles apply. 0 = on the first scroll."
+msgstr ""
+
+#: modules/sticky/module.php:211
+msgid "Hide on Scroll Down"
+msgstr ""
+
+#: modules/sticky/module.php:214
+msgid "Slides away while scrolling down and comes back as soon as the visitor scrolls up."
+msgstr ""
+
+#: modules/sticky/module.php:229
+msgid "Slide In"
+msgstr ""
+
+#: modules/sticky/module.php:230
+msgid "Fade In"
+msgstr ""
+
+#: modules/sticky/module.php:232
 msgid "Plays each time the element becomes stuck."
 msgstr ""
 
-#: modules/sticky/module.php:191
-msgid "Stacking order while stuck — raise it if the sticky element slips behind other elements."
+#: modules/sticky/module.php:241
+msgid "Animation Duration"
+msgstr ""
+
+#: modules/sticky/module.php:255
+msgid "Speed of the slide/fade and of the Sticky style changes."
+msgstr ""
+
+#: modules/sticky/module.php:268
+msgid "Offset Anchor Links"
+msgstr ""
+
+#: modules/sticky/module.php:271
+msgid "Stops in-page #links from landing behind this element. Turn on for headers, not sidebars."
+msgstr ""
+
+#: modules/sticky/module.php:281
+msgid "Devices"
+msgstr ""
+
+#: modules/sticky/module.php:346
+msgid "Backdrop Blur"
+msgstr ""
+
+#: modules/sticky/module.php:355
+msgid "Frosted-glass look. Pair it with a semi-transparent background."
+msgstr ""
+
+#: modules/sticky/module.php:376
+msgid "Shrink the header while stuck. It cannot get smaller than its content — lower Padding too."
 msgstr ""
 
 #: modules/table-of-contents/module.info.php:8
@@ -16173,11 +16612,6 @@ msgstr ""
 msgid "Edge Offset"
 msgstr ""
 
-#: modules/video-player/widgets/video-player.php:1017
-#: modules/video-player/widgets/video-player.php:2653
-msgid "Close Button"
-msgstr ""
-
 #: modules/video-player/widgets/video-player.php:1036
 msgid "Video SEO"
 msgstr ""
@@ -16751,10 +17185,6 @@ msgstr ""
 
 #: modules/whatsapp-button/widgets/whatsapp-button.php:1026
 msgid "Pulse Ring Color"
-msgstr ""
-
-#: modules/whatsapp-button/widgets/whatsapp-button.php:1172
-msgid "Header"
 msgstr ""
 
 #: modules/whatsapp-button/widgets/whatsapp-button.php:1212
