@@ -254,7 +254,9 @@ class Loop_Carousel extends Widget_Base {
 	public function render_posts() {
 		$settings = $this->get_settings_for_display();
 		echo '<div class="sa-loop-item swiper-slide">';
-		echo Sky_Addons_Plugin::elementor()->frontend->get_builder_content_for_display( $settings['template_id'] );
+		if ( sky_addons_can_render_template( $settings['template_id'] ) ) {
+			echo Sky_Addons_Plugin::elementor()->frontend->get_builder_content_for_display( $settings['template_id'] );
+		}
 		echo '</div>';
 		++$this->counter;
 	}

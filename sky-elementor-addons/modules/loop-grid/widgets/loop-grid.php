@@ -372,7 +372,7 @@ class Loop_Grid extends Widget_Base {
 		$template_id  = $this->get_current_template_id();
 		$item_classes = $this->get_current_item_classes();
 
-		if ( empty( $template_id ) ) {
+		if ( empty( $template_id ) || ! sky_addons_can_render_template( $template_id ) ) {
 			++$this->counter;
 			return;
 		}

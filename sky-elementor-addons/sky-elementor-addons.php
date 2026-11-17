@@ -3,7 +3,7 @@
  * Plugin Name: Sky Addons for Elementor
  * Plugin URI: https://skyaddons.com/
  * Description: <a href="https://skyaddons.com/">Sky Addons for Elementor</a> is a GSAP animation builder and Elementor addons plugin in one: 160+ widgets, a free header footer and theme builder, 77 dynamic tags, 167+ ready templates and 2,000+ ready sections and blocks.
- * Version: 4.2.0
+ * Version: 4.3.0
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: wowDevs
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKY_ADDONS_VERSION', '4.2.0' );
+define( 'SKY_ADDONS_VERSION', '4.3.0' );
 define( 'SKY_ADDONS_SLUG', 'sky-addons' );
 
 define( 'SKY_ADDONS__FILE__', __FILE__ );
@@ -69,6 +69,17 @@ if ( ! function_exists( '_is_sky_addons_pro_activated' ) ) {
 
 if ( ! _is_sky_addons_pro_activated() ) {
 	require_once SKY_ADDONS_INC_PATH . 'pro-widget-map.php';
+}
+
+// wowDevs sale banner, shared by all wowDevs plugins (one banner when several are active). Admin only.
+if ( is_admin() ) {
+	require_once SKY_ADDONS_INC_PATH . 'wowdevs-offer/loader.php';
+	wowdevs_offer_register(
+		[
+			'product' => 'sky-addons',
+			'page'    => 'sky-addons',
+		]
+	);
 }
 
 function sky_addons_load_plugin() {

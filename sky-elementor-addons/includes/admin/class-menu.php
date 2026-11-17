@@ -122,6 +122,11 @@ class Menu {
 			'plugin_layout',
 		] );
 
+		add_submenu_page( $parent_slug, esc_html__( 'Starter Sites', 'sky-elementor-addons' ), esc_html__( 'Starter Sites', 'sky-elementor-addons' ), $capability, $parent_slug . '#starter_sites', [
+			$this,
+			'plugin_layout',
+		] );
+
 		add_submenu_page( $parent_slug, esc_html__( 'Custom Scripts', 'sky-elementor-addons' ), esc_html__( 'Custom Scripts', 'sky-elementor-addons' ), $capability, $parent_slug . '#custom_scripts', [
 			$this,
 			'plugin_layout',

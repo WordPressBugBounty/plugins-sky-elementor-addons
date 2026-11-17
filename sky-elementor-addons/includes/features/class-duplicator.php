@@ -46,9 +46,13 @@ class Duplicator {
 		$post            = get_post( $post_id );
 		$current_user_id = get_current_user_id();
 
+		if ( ! $post ) {
+			wp_die( 'Failed. Not Found Post: ' . esc_html( $post_id ) );
+		}
+
 		if ( current_user_can( 'manage_options' ) || current_user_can( 'edit_others_posts' ) ) {
 			$this->duplicate_edit_post( $post_id );
-		} elseif ( current_user_can( 'edit_posts' ) && $post->post_author === $current_user_id ) {
+		} elseif ( current_user_can( 'edit_posts' ) && (int) $post->post_author === $current_user_id ) {
 			$this->duplicate_edit_post( $post_id );
 		} else {
 			wp_die( 'You don\'t have permission to duplicate it; please go back!' );

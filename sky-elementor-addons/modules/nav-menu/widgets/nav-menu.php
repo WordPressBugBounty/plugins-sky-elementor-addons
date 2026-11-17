@@ -1519,6 +1519,10 @@ class Nav_Menu extends Widget_Base {
 	 * @return string HTML or empty string
 	 */
 	protected function render_template_dropdown( $template_id ) {
+		if ( ! sky_addons_can_render_template( $template_id ) ) {
+			return '';
+		}
+
 		$content = sky_addons_elementor()->frontend->get_builder_content_for_display( $template_id );
 
 		if ( ! empty( $content ) ) {

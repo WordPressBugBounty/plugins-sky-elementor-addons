@@ -140,6 +140,11 @@ class Sky_Addons_Plugin {
 		}
 
 		/**
+		 * Starter Sites (one-click full website import)
+		 */
+		require_once SKY_ADDONS_INC_PATH . 'starter-sites/index.php';
+
+		/**
 		 * Themes Builder
 		 */
 		require_once SKY_ADDONS_INC_PATH . 'theme-builder/class-theme-builder.php';

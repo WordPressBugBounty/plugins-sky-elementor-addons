@@ -40,6 +40,11 @@ class Library_Api extends Source_Base {
 	const API_INFO_URL = 'https://skyaddons.com/wp-json/templates-library/v1/data/';
 
 	/**
+	 * Hosts a template JSON file may be downloaded from.
+	 */
+	const TEMPLATE_HOSTS = [ 'skyaddons.com', 'templates.skyaddons.com' ];
+
+	/**
 	 * Directly Grab JSON file to import
 	 * Now not using
 	 * Used first on Alpha Version
@@ -190,14 +195,18 @@ class Library_Api extends Source_Base {
 	 * @access public
 	 * @static
 	 *
-	 * @param int $template_id The template ID.
-	 * @param int $json_url The template JSON URL.
+	 * The request URL is never taken from the client. It is resolved on the server
+	 * from the library data that was fetched from the trusted API_INFO_URL.
 	 *
-	 * @return array The template content.
+	 * @param int $template_id The template ID.
+	 *
+	 * @return string The raw template JSON, or an empty string on failure.
 	 */
-	public static function request_template_data( $template_id, $json_url ) {
-		if ( empty( $template_id ) ) {
-			return;
+	public static function request_template_data( $template_id ) {
+		$json_url = self::get_template_json_url( $template_id );
+
+		if ( '' === $json_url ) {
+			return '';
 		}
 
 		$body = [
@@ -216,38 +225,85 @@ class Library_Api extends Source_Base {
 
 		$body_args = apply_filters( 'elementor/api/get_templates/body_args', $body );
 
-		$apiUrl = self::API_INFO_URL . '?' . http_build_query([
-			'action' => 'get_layout_data',
-			'id'     => $template_id,
-		]);
-
-		// $apiUrl = sprintf(self::API_DATA_URL, $template_id); //another way
-
-		$apiUrl   = $json_url;
-		$response = wp_remote_get(
-			$apiUrl,
+		// Redirects are not followed, so the request cannot be bounced off the allowed hosts.
+		$response = wp_safe_remote_get(
+			$json_url,
 			[
-				'body'    => $body_args,
-				'timeout' => 10,
+				'body'               => $body_args,
+				'timeout'            => 10,
+				'redirection'        => 0,
+				'reject_unsafe_urls' => true,
 			]
 		);
+
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return '';
+		}
 
 		return wp_remote_retrieve_body( $response );
 	}
 
+	/**
+	 * Resolve the JSON URL of a template from the trusted library data.
+	 *
+	 * @param int|string $template_id The template ID.
+	 *
+	 * @return string The JSON URL, or an empty string if the template is unknown
+	 *                or its URL is not an HTTPS URL on an allowed host.
+	 */
+	private static function get_template_json_url( $template_id ) {
+		if ( ! is_scalar( $template_id ) || '' === (string) $template_id ) {
+			return '';
+		}
+
+		$template_id = (string) $template_id;
+
+		// The editor has already synced the library; only hit the API when nothing is stored.
+		$library_data = get_option( self::LIBRARY_OPTION_KEY );
+
+		if ( empty( $library_data['templates'] ) ) {
+			$library_data = self::get_library_data();
+		}
+
+		if ( empty( $library_data['templates'] ) || ! is_array( $library_data['templates'] ) ) {
+			return '';
+		}
+
+		foreach ( $library_data['templates'] as $template ) {
+			if ( ! isset( $template['template_id'], $template['json_url'] ) || (string) $template['template_id'] !== $template_id ) {
+				continue;
+			}
+
+			$json_url = (string) $template['json_url'];
+			$scheme   = wp_parse_url( $json_url, PHP_URL_SCHEME );
+			$host     = wp_parse_url( $json_url, PHP_URL_HOST );
+
+			if ( 'https' !== $scheme || ! is_string( $host ) || ! in_array( strtolower( $host ), self::TEMPLATE_HOSTS, true ) ) {
+				return '';
+			}
+
+			return $json_url;
+		}
+
+		return '';
+	}
+
 	public function get_data( array $args, $context = 'display' ) {
-		$data = self::request_template_data( $args['template_id'], $args['json_url'] );
+		$data = self::request_template_data( $args['template_id'] );
 
 		$data = json_decode( $data, true );
-		if ( empty( $data ) || empty( $data['content'] ) ) {
+		if ( empty( $data ) || ! is_array( $data ) || empty( $data['content'] ) || ! is_array( $data['content'] ) ) {
 			throw new \Exception( esc_html__( 'Sorry, this Template does not have any content.', 'sky-elementor-addons' ) );
 		}
+
+		// Return only what the importer needs, never the whole remote object.
+		$data = array_intersect_key( $data, array_flip( [ 'content', 'page_settings', 'version', 'title', 'type' ] ) );
 
 		$data['content'] = $this->replace_elements_ids( $data['content'] );
 		$data['content'] = $this->process_export_import_content( $data['content'], 'on_import' );
 
-		$post_id  = $args['editor_post_id'];
-		$document = Plugin::$instance->documents->get( $post_id );
+		$post_id  = ! empty( $args['editor_post_id'] ) ? absint( $args['editor_post_id'] ) : 0;
+		$document = $post_id ? Plugin::$instance->documents->get( $post_id ) : false;
 		if ( $document ) {
 			$data['content'] = $document->get_elements_raw_data( $data['content'], true );
 		}

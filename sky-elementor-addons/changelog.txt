@@ -1,3 +1,14 @@
+= 4.3.0 [16th November 2026] =
+
+* Added: [Starter Sites](https://skyaddons.com/website-templates/): import one of 47 ready websites in one click
+* Added: Starter Sites search by business type (dentist, plumber, salon) and filter by group, with live preview
+* Added: Remove this import puts your site back as it was, pages you edited are kept unless you choose otherwise
+* Improved: Starter Sites import keeps going on slow hosts and never leaves duplicate pages behind
+* Fixed: Authenticated (Contributor+) SSRF in Template Library import (Thanks to Phuwanai Yunchalat)
+* Fixed: Loop Grid, Loop Carousel & Nav Menu could show unpublished templates to users not allowed to read them
+* Fixed: Search & Select controls listing non-public post types to users who cannot edit them
+* Fixed: Authors could not duplicate their own posts (Duplicator)
+
 = 4.2.0 [14th November 2026] =
 
 * Added: [Nav Menu](https://skyaddons.com/elementor/nav-menu-widget/) widget is now free (Mega Menu remains a Pro feature)

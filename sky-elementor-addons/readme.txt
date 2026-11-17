@@ -1,6 +1,6 @@
 === Sky Addons for Elementor – 160+ Widgets, GSAP Animations, Templates & Theme Builder ===
 Plugin Name: Sky Addons for Elementor
-Version: 4.2.0
+Version: 4.3.0
 Author: wowDevs
 Author URI: https://wowdevs.com/
 Contributors: wowdevs, bdkoder, mizan42047
@@ -9,7 +9,7 @@ Donate link: https://skyaddons.com/pricing/
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.2.0
+Stable tag: 4.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,6 +29,7 @@ https://youtu.be/vXGWxIYjbzU
 ✅ **GSAP Animation Builder** for Elementor widgets & sections
 ✅ 160+ Advanced **Elementor Widgets**
 ✅ Full **Theme Builder**: Header, Footer, Single Post, Archive, Search, 404, Custom Hooks
+✅ 47 **Starter Sites**: full ready websites, imported in one click
 ✅ 167+ Ready **Templates** & 2,000+ **Sections and Blocks**
 ✅ 77 **Dynamic Tags** with ACF & WooCommerce data
 ✅ **Elementor MCP & AI** ready
@@ -161,6 +162,16 @@ Six template types, built in Elementor and assigned by condition, free:
 
 Every tag can read the current post or a post, term, user or product you search and select, and every tag has a fallback.
 
+=== Starter Sites: 47 Ready Websites, Imported in One Click ===
+
+Need a whole website, not one page? Open **Sky Addons → Starter Sites**, pick your business and import a complete site: pages, header and footer, menus, images, colours, fonts and the contact form. Change the words, photos and logo, and you are done.
+
+* Dentist, plumber, law firm, real estate, salon, spa, gym, vet, cleaning, roofing and more.
+* Search by business type, preview the live demo, import in one click.
+* Nothing on your site is deleted. **Remove this import** puts it back as it was.
+
+[Browse all ready websites](https://skyaddons.com/website-templates/)
+
 === Elementor Templates: 167+ Pages and 2,000+ Sections & Blocks ===
 
 Import a block or a whole page from the Templates Library inside the Elementor editor, then edit it like anything you built yourself. Sections, headers, footers, pricing blocks and hero layouts, all editable, none locked. Live Copy Paste copies any demo section from skyaddons.com straight into your own site.
@@ -208,6 +219,9 @@ Yes. The extensions register on Elementor's shared control stack, so Tilt Effect
 
 = Can I animate text in Elementor? =
 Yes. The free Animated Heading widget types, rotates and morphs headlines, and Gradient Text adds static or animated gradient fills to headings and text. The Pro Text Animation extension splits the Elementor Heading, Text Editor and Button text into characters, words or lines and animates them on load or on scroll.
+
+= Can I import a complete ready website? =
+Yes. Sky Addons → Starter Sites imports a full website for your business type (pages, header and footer, menus, images, form) in one click. Nothing on your site is deleted, and Remove this import puts the site back as it was. Free sites work with Sky Addons; Pro sites need Sky Addons Pro.
 
 = Do I need Elementor Pro for the theme builder? =
 No. The Sky Addons theme builder is free and works with the free Elementor plugin: header, footer, single post, archive, search results and 404 templates, plus custom hooks, assigned by condition.
@@ -260,7 +274,20 @@ API endpoint: https://skyaddons.com/wp-json/templates-library/v1/data/
 Privacy Policy: https://wowdevs.com/privacy-policy/
 Terms of Service: https://wowdevs.com/terms-and-conditions/
 
-= 2. Usage Analytics / Data Insights (dashboard.wowdevs.com) =
+= 2. Starter Sites (templates.skyaddons.com) =
+
+**What it does:** Lists the ready websites and downloads the one you choose to import.
+
+**When it connects:** Only when an administrator opens **Sky Addons → Starter Sites** (list cached 12 hours) or clicks Import, which downloads that website and its images from skyaddons.com and the free plugins and Hello Elementor theme it needs from WordPress.org. Never on the frontend.
+
+**Data sent:** Standard request headers, which include your site URL. No personal data.
+
+**Service:** Sky Addons Starter Sites, operated by wowDevs.
+Service URL: https://templates.skyaddons.com/starter-sites/index.json
+Privacy Policy: https://wowdevs.com/privacy-policy/
+Terms of Service: https://wowdevs.com/terms-and-conditions/
+
+= 3. Usage Analytics / Data Insights (dashboard.wowdevs.com) =
 
 **What it does:** Sends non-sensitive plugin usage data to help improve the plugin. This is part of the optional Data Insights program powered by the DCI SDK.
 
@@ -274,7 +301,7 @@ API endpoint: https://dashboard.wowdevs.com/wp-json/dci/v1/data-insights
 Privacy Policy: https://wowdevs.com/privacy-policy/
 Terms of Service: https://wowdevs.com/terms-and-conditions/
 
-= 3. Google Sheets (docs.google.com) =
+= 4. Google Sheets (docs.google.com) =
 
 **What it does:** Reads the contents of a Google Sheet you choose, so the Table widget can display it.
 
@@ -290,7 +317,7 @@ Endpoint used: https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out
 Privacy Policy: https://policies.google.com/privacy
 Terms of Service: https://policies.google.com/terms
 
-= 4. Remote CSV files (address you supply) =
+= 5. Remote CSV files (address you supply) =
 
 **What it does:** Downloads a CSV file from a web address you enter, so the Table widget can display it.
 
@@ -350,6 +377,17 @@ Development happens on GitHub:
 23. Every demo page is a real page built with Sky Addons, and every one of them can be imported and edited.
 
 == Changelog ==
+
+= 4.3.0 [16th November 2026] =
+
+* Added: [Starter Sites](https://skyaddons.com/website-templates/): import one of 47 ready websites in one click
+* Added: Starter Sites search by business type (dentist, plumber, salon) and filter by group, with live preview
+* Added: Remove this import puts your site back as it was, pages you edited are kept unless you choose otherwise
+* Improved: Starter Sites import keeps going on slow hosts and never leaves duplicate pages behind
+* Fixed: Authenticated (Contributor+) SSRF in Template Library import (Thanks to Phuwanai Yunchalat)
+* Fixed: Loop Grid, Loop Carousel & Nav Menu could show unpublished templates to users not allowed to read them
+* Fixed: Search & Select controls listing non-public post types to users who cannot edit them
+* Fixed: Authors could not duplicate their own posts (Duplicator)
 
 = 4.2.0 [14th November 2026] =
 

@@ -198,16 +198,23 @@ class Theme_Builder {
 			return;
 		}
 
+		// A value that is not a list (empty string, or serialized twice by an import) counts as no condition.
+		$list = static function ( $value ) {
+			$value = maybe_unserialize( $value );
+
+			return is_array( $value ) ? $value : [];
+		};
+
 		foreach ( $this->templates as $template ) {
 			$meta = get_post_meta( $template->ID );
 
-			$display_on          = maybe_unserialize( $meta['wowdevs_theme_builder_display_on'][0] ?? [] );
-			$not_display_on      = maybe_unserialize( $meta['wowdevs_theme_builder_not_display_on'][0] ?? [] );
-			$display_special     = maybe_unserialize( $meta['wowdevs_theme_builder_display_special_pages'][0] ?? [] );
-			$not_display_special = maybe_unserialize( $meta['wowdevs_theme_builder_not_display_special_pages'][0] ?? [] );
-			$display_custom      = maybe_unserialize( $meta['wowdevs_theme_builder_display_custom_pages'][0] ?? [] );
-			$not_display_custom  = maybe_unserialize( $meta['wowdevs_theme_builder_not_display_custom_pages'][0] ?? [] );
-			$display_roles       = maybe_unserialize( $meta['wowdevs_theme_builder_display_roles'][0] ?? [] );
+			$display_on          = $list( $meta['wowdevs_theme_builder_display_on'][0] ?? [] );
+			$not_display_on      = $list( $meta['wowdevs_theme_builder_not_display_on'][0] ?? [] );
+			$display_special     = $list( $meta['wowdevs_theme_builder_display_special_pages'][0] ?? [] );
+			$not_display_special = $list( $meta['wowdevs_theme_builder_not_display_special_pages'][0] ?? [] );
+			$display_custom      = $list( $meta['wowdevs_theme_builder_display_custom_pages'][0] ?? [] );
+			$not_display_custom  = $list( $meta['wowdevs_theme_builder_not_display_custom_pages'][0] ?? [] );
+			$display_roles       = $list( $meta['wowdevs_theme_builder_display_roles'][0] ?? [] );
 
 			$should_display = $this->should_display_template( $display_on, $not_display_on, $display_special, $not_display_special, $display_custom, $not_display_custom, $display_roles );
 

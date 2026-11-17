@@ -582,6 +582,35 @@ if ( ! function_exists( 'sky_addons_display_el_tem_by_id' ) ) {
 
 
 /**
+ * Whether an Elementor template chosen in a widget may be rendered for the current visitor.
+ *
+ * Elementor renders any post id it is handed, whatever its status. A widget's template id is
+ * saved by whoever edited the page, so without this check a Contributor could point a widget at
+ * someone else's draft or private post and read it in their own preview. Published content is
+ * always allowed; anything else only for a user who is allowed to read that post.
+ *
+ * @param int $template_id Template post ID.
+ * @return bool
+ */
+if ( ! function_exists( 'sky_addons_can_render_template' ) ) {
+	function sky_addons_can_render_template( $template_id ) {
+		$template_id = is_scalar( $template_id ) ? absint( $template_id ) : 0;
+
+		if ( ! $template_id ) {
+			return false;
+		}
+
+		$status = get_post_status( $template_id );
+
+		if ( 'publish' === $status ) {
+			return true;
+		}
+
+		return false !== $status && current_user_can( 'read_post', $template_id );
+	}
+}
+
+/**
  * Render Elementor Content
  *
  * @param $content_id

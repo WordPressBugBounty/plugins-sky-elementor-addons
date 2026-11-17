@@ -204,6 +204,14 @@ class Dynamic_Input_Module {
 		$args = [];
 
 		if ( $this->get_post_type() && $this->get_post_type() !== '_related_post_type' ) {
+			// The post type comes from the request: a non-public type is only listed for a
+			// user who is allowed to edit it.
+			$requested_type = get_post_type_object( $this->get_post_type() );
+
+			if ( ! $requested_type || ( ! $requested_type->public && ! current_user_can( $requested_type->cap->edit_posts ) ) ) {
+				return [];
+			}
+
 			$args['post_type'] = $this->get_post_type();
 		} else {
 			$args['post_type'] = $this->get_all_public_post_types();
