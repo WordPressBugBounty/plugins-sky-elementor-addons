@@ -1,6 +1,6 @@
 === Sky Addons for Elementor – 160+ Widgets, GSAP Animations, Templates & Theme Builder ===
 Plugin Name: Sky Addons for Elementor
-Version: 4.3.0
+Version: 4.3.1
 Author: wowDevs
 Author URI: https://wowdevs.com/
 Contributors: wowdevs, bdkoder, mizan42047
@@ -9,7 +9,7 @@ Donate link: https://skyaddons.com/pricing/
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.3.0
+Stable tag: 4.3.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -377,6 +377,12 @@ Development happens on GitHub:
 23. Every demo page is a real page built with Sky Addons, and every one of them can be imported and edited.
 
 == Changelog ==
+
+= 4.3.1 [26th November 2026] =
+
+* Fixed: Unauthenticated shortcode execution via Request Parameter & Search Query dynamic tags (Thanks to Santh)
+* Fixed: Contributors could read any user's email & user meta via User Info & User Meta tags (Thanks to Pham Cong Lap)
+* Fixed: Post Custom Field dynamic tag could read custom fields of posts the user is not allowed to read
 
 = 4.3.0 [16th November 2026] =
 

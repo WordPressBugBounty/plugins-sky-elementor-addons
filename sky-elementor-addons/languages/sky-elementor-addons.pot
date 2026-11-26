@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sky Addons for Elementor 4.2.0\n"
+"Project-Id-Version: Sky Addons for Elementor 4.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sky-elementor-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-14T13:29:55+00:00\n"
+"POT-Creation-Date: 2026-11-26T00:00:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sky-elementor-addons\n"
@@ -48,7 +48,7 @@ msgstr ""
 
 #: class-core.php:168
 #: modules/table/widgets/table.php:436
-#: plugin.php:544
+#: plugin.php:549
 msgid "Sky Addons"
 msgstr ""
 
@@ -264,6 +264,10 @@ msgid "Theme Builder"
 msgstr ""
 
 #: includes/admin/class-menu.php:125
+msgid "Starter Sites"
+msgstr ""
+
+#: includes/admin/class-menu.php:130
 #: includes/admin/Classes/class-sky-addons-admin.php:1885
 #: includes/custom-scripts/class-custom-scripts-data.php:121
 #: includes/custom-scripts/class-custom-scripts-data.php:123
@@ -271,25 +275,25 @@ msgstr ""
 msgid "Custom Scripts"
 msgstr ""
 
-#: includes/admin/class-menu.php:130
+#: includes/admin/class-menu.php:135
 #: includes/dynamic-tags/tags/text/post-title.php:116
 #: includes/dynamic-tags/utils.php:87
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/class-menu.php:136
+#: includes/admin/class-menu.php:141
 msgid "Get PRO"
 msgstr ""
 
-#: includes/admin/class-menu.php:143
+#: includes/admin/class-menu.php:148
 msgid "License"
 msgstr ""
 
-#: includes/admin/class-menu.php:149
+#: includes/admin/class-menu.php:154
 msgid "Help & Support"
 msgstr ""
 
-#: includes/admin/class-menu.php:193
+#: includes/admin/class-menu.php:198
 #: modules/advanced-accordion/widgets/advanced-accordion.php:420
 #: modules/advanced-slider/widgets/advanced-slider.php:685
 #: modules/changelog/widgets/changelog.php:65
@@ -304,11 +308,11 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-menu.php:201
+#: includes/admin/class-menu.php:206
 msgid "Get 30% OFF!"
 msgstr ""
 
-#: includes/admin/class-menu.php:202
+#: includes/admin/class-menu.php:207
 #: includes/admin/Classes/class-sky-addons-admin.php:69
 msgid "Get Pro"
 msgstr ""
@@ -2502,11 +2506,11 @@ msgstr ""
 msgid "Related"
 msgstr ""
 
-#: includes/controls/select-input/dynamic-input-module.php:472
+#: includes/controls/select-input/dynamic-input-module.php:480
 msgid "Sorry, Templates Not Found!"
 msgstr ""
 
-#: includes/controls/select-input/dynamic-input-module.php:507
+#: includes/controls/select-input/dynamic-input-module.php:515
 msgid "Sorry, AE Plugin is Not Installed!"
 msgstr ""
 
@@ -4307,26 +4311,26 @@ msgstr ""
 msgid "Leave blank to use current product"
 msgstr ""
 
-#: includes/dynamic-tags/utils.php:341
+#: includes/dynamic-tags/utils.php:386
 msgid "Options"
 msgstr ""
 
 #. translators: %1$s: Original post title.
-#: includes/features/class-duplicator.php:68
+#: includes/features/class-duplicator.php:72
 msgid "%1$s - [Duplicated]"
 msgstr ""
 
-#: includes/features/class-duplicator.php:127
+#: includes/features/class-duplicator.php:131
 msgctxt "Admin String"
 msgid "Duplicate Post"
 msgstr ""
 
-#: includes/features/class-duplicator.php:129
+#: includes/features/class-duplicator.php:133
 msgctxt "Admin String"
 msgid "Duplicate Page"
 msgstr ""
 
-#: includes/features/class-duplicator.php:131
+#: includes/features/class-duplicator.php:135
 msgctxt "Admin String"
 msgid "Duplicate Template"
 msgstr ""
@@ -4414,7 +4418,7 @@ msgstr ""
 msgid "The post is not published or does not exist."
 msgstr ""
 
-#: includes/functions.php:880
+#: includes/functions.php:909
 msgid " is missing! Please install and activate "
 msgstr ""
 
@@ -4446,16 +4450,159 @@ msgstr ""
 msgid "See it in Action"
 msgstr ""
 
+#: includes/starter-sites/class-extras.php:55
+msgid "The ready website has a damaged settings file. Please try again later."
+msgstr ""
+
+#: includes/starter-sites/class-extras.php:100
+msgid "A plugin this ready website needs is not active."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:88
+#: includes/starter-sites/class-requirements.php:43
+msgid "This Elementor version cannot run the import. Please update Elementor."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:96
+msgid "A ready website is already imported. Remove or keep it before importing another one."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:161
+msgid "The import could not be prepared."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:198
+msgid "There is no import in progress."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:203
+msgid "This import stopped before it could start. Please remove it and import again."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:319
+msgid "Another import request is still running. Please wait a moment and try again."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:333
+msgid "There is no imported ready website to remove."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:59
+msgid "The ready websites list could not be loaded. Please try again in a moment."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:65
+msgid "The ready websites list is not valid. Please try again later."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:126
+msgid "This ready website was not found."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:168
+msgid "This ready website cannot be downloaded."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:178
+msgid "A temporary file could not be created. Please check the folder permissions of your site."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:222
+msgid "This ready website needs an active Sky Addons Pro license."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:225
+msgid "The ready website could not be downloaded. Please try again."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:231
+msgid "The downloaded file is damaged. Please try again."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:41
+msgid "Import engine"
+msgstr ""
+
+#. translators: %s: PHP class name.
+#: includes/starter-sites/class-requirements.php:54
+msgid "The PHP extension that provides %s is missing. Please ask your host to enable it."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:65
+#: includes/starter-sites/class-requirements.php:194
+#: modules/advanced-accordion/widgets/advanced-accordion.php:644
+#: modules/advanced-accordion/widgets/advanced-accordion.php:833
+#: modules/advanced-accordion/widgets/advanced-accordion.php:1076
+#: modules/advanced-accordion/widgets/advanced-accordion.php:1303
+#: modules/advanced-slider/widgets/advanced-slider.php:2533
+#: modules/content-switcher/widgets/content-switcher.php:204
+#: modules/content-switcher/widgets/content-switcher.php:487
+#: modules/content-switcher/widgets/content-switcher.php:723
+#: modules/fancy-testimonial/widgets/fancy-testimonial.php:949
+#: modules/fellow-slider/widgets/fellow-slider.php:740
+#: modules/nav-menu/widgets/nav-menu.php:638
+#: modules/panel-slider/widgets/panel-slider.php:692
+#: modules/review-carousel/widgets/review-carousel.php:675
+#: modules/review-carousel/widgets/review-carousel.php:1137
+#: modules/review-carousel/widgets/review-carousel.php:1244
+#: modules/review-carousel/widgets/review-carousel.php:1339
+#: modules/stellar-slider/widgets/stellar-slider.php:2421
+#: modules/table-of-contents/widgets/table-of-contents.php:734
+#: modules/table-of-contents/widgets/table-of-contents.php:868
+#: modules/team-member-carousel/widgets/team-member-carousel.php:969
+#: modules/testimonial-carousel/widgets/testimonial-carousel.php:519
+#: modules/video-player/widgets/video-player.php:2563
+#: traits/global-widget-controls.php:537
+msgid "Active"
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:66
+msgid "Will be installed and activated. Your current theme stays installed."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:99
+msgid "This plugin is not part of the ready website."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:103
+msgid "You are not allowed to install plugins on this site."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:124
+msgid "The plugin was not found on WordPress.org."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:149
+msgid "The plugin could not be installed. Please install it from the Plugins screen."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:203
+msgid "Installed, not active"
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:203
+msgid "Not installed"
+msgstr ""
+
+#. translators: 1: needed version, 2: installed version.
+#: includes/starter-sites/class-requirements.php:217
+msgid "Version %1$s or newer is needed. You have %2$s. Please update first."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:229
+msgid "This ready website needs Sky Addons Pro with an active license."
+msgstr ""
+
+#: includes/starter-sites/class-rest-controller.php:108
+msgid "This site does not meet the requirements of the ready website yet."
+msgstr ""
+
 #: includes/templates/Import_Template.php:35
 msgid "Sorry, the Post was not found."
 msgstr ""
 
 #: includes/templates/Import_Template.php:41
 msgid "Sorry, the Template id missing."
-msgstr ""
-
-#: includes/templates/Import_Template.php:44
-msgid "Sorry, the JSON data missing."
 msgstr ""
 
 #: includes/templates/Init_Templates.php:46
@@ -4474,11 +4621,11 @@ msgstr ""
 msgid "Please make sure that the keywords you entered are spelled correctly. If your search does not return any results, try checking for different keywords."
 msgstr ""
 
-#: includes/templates/Library_Api.php:54
+#: includes/templates/Library_Api.php:59
 msgid "Sky Templates Library"
 msgstr ""
 
-#: includes/templates/Library_Api.php:243
+#: includes/templates/Library_Api.php:296
 msgid "Sorry, this Template does not have any content."
 msgstr ""
 
@@ -6266,32 +6413,6 @@ msgstr ""
 #: traits/global-widget-controls.php:726
 #: traits/global-widget-controls.php:992
 msgid "Border Color"
-msgstr ""
-
-#: modules/advanced-accordion/widgets/advanced-accordion.php:644
-#: modules/advanced-accordion/widgets/advanced-accordion.php:833
-#: modules/advanced-accordion/widgets/advanced-accordion.php:1076
-#: modules/advanced-accordion/widgets/advanced-accordion.php:1303
-#: modules/advanced-slider/widgets/advanced-slider.php:2533
-#: modules/content-switcher/widgets/content-switcher.php:204
-#: modules/content-switcher/widgets/content-switcher.php:487
-#: modules/content-switcher/widgets/content-switcher.php:723
-#: modules/fancy-testimonial/widgets/fancy-testimonial.php:949
-#: modules/fellow-slider/widgets/fellow-slider.php:740
-#: modules/nav-menu/widgets/nav-menu.php:638
-#: modules/panel-slider/widgets/panel-slider.php:692
-#: modules/review-carousel/widgets/review-carousel.php:675
-#: modules/review-carousel/widgets/review-carousel.php:1137
-#: modules/review-carousel/widgets/review-carousel.php:1244
-#: modules/review-carousel/widgets/review-carousel.php:1339
-#: modules/stellar-slider/widgets/stellar-slider.php:2421
-#: modules/table-of-contents/widgets/table-of-contents.php:734
-#: modules/table-of-contents/widgets/table-of-contents.php:868
-#: modules/team-member-carousel/widgets/team-member-carousel.php:969
-#: modules/testimonial-carousel/widgets/testimonial-carousel.php:519
-#: modules/video-player/widgets/video-player.php:2563
-#: traits/global-widget-controls.php:537
-msgid "Active"
 msgstr ""
 
 #: modules/advanced-accordion/widgets/advanced-accordion.php:689
@@ -12940,13 +13061,13 @@ msgstr ""
 msgid "Type and select template"
 msgstr ""
 
-#: modules/loop-carousel/widgets/loop-carousel.php:269
+#: modules/loop-carousel/widgets/loop-carousel.php:271
 #: modules/loop-grid/widgets/loop-grid.php:449
 msgctxt "Frontend"
 msgid "posts not found"
 msgstr ""
 
-#: modules/loop-carousel/widgets/loop-carousel.php:326
+#: modules/loop-carousel/widgets/loop-carousel.php:328
 #: modules/loop-grid/widgets/loop-grid.php:484
 msgctxt "Frontend"
 msgid "Please select a template to display the loop grid."
@@ -13044,7 +13165,7 @@ msgid "Alternate Template"
 msgstr ""
 
 #: modules/loop-grid/widgets/loop-grid.php:386
-#: modules/nav-menu/widgets/nav-menu.php:1534
+#: modules/nav-menu/widgets/nav-menu.php:1538
 msgid "Template not found or empty."
 msgstr ""
 
@@ -13484,7 +13605,7 @@ msgid "Any element matching this CSS selector opens the menu panel on click."
 msgstr ""
 
 #: modules/nav-menu/widgets/nav-menu.php:341
-#: modules/nav-menu/widgets/nav-menu.php:1762
+#: modules/nav-menu/widgets/nav-menu.php:1766
 msgid "Menu Logo"
 msgstr ""
 
@@ -13590,27 +13711,27 @@ msgstr ""
 msgid "Close Button"
 msgstr ""
 
-#: modules/nav-menu/widgets/nav-menu.php:1631
+#: modules/nav-menu/widgets/nav-menu.php:1635
 msgid "Please add at least one menu item!"
 msgstr ""
 
-#: modules/nav-menu/widgets/nav-menu.php:1650
+#: modules/nav-menu/widgets/nav-menu.php:1654
 msgid "Please select a Menu!"
 msgstr ""
 
-#: modules/nav-menu/widgets/nav-menu.php:1689
+#: modules/nav-menu/widgets/nav-menu.php:1693
 msgid "Open menu"
 msgstr ""
 
-#: modules/nav-menu/widgets/nav-menu.php:1751
+#: modules/nav-menu/widgets/nav-menu.php:1755
 msgid "Menu"
 msgstr ""
 
-#: modules/nav-menu/widgets/nav-menu.php:1773
+#: modules/nav-menu/widgets/nav-menu.php:1777
 msgid "Close menu"
 msgstr ""
 
-#: modules/nav-menu/widgets/nav-menu.php:1783
+#: modules/nav-menu/widgets/nav-menu.php:1787
 msgid "Mobile menu"
 msgstr ""
 
@@ -17311,27 +17432,27 @@ msgstr ""
 msgid "Wrapper Links"
 msgstr ""
 
-#: sky-elementor-addons.php:134
+#: sky-elementor-addons.php:145
 msgid "Sky Addons for Elementor is not working because you need to activate the Elementor plugin."
 msgstr ""
 
-#: sky-elementor-addons.php:135
+#: sky-elementor-addons.php:146
 msgid "Activate Elementor Now"
 msgstr ""
 
-#: sky-elementor-addons.php:143
+#: sky-elementor-addons.php:154
 msgid "Sky Addons for Elementor is not working because you need to install the Elemenor plugin"
 msgstr ""
 
-#: sky-elementor-addons.php:144
+#: sky-elementor-addons.php:155
 msgid "Install Elementor Now"
 msgstr ""
 
-#: sky-elementor-addons.php:158
+#: sky-elementor-addons.php:169
 msgid "Sky Addons for Elementor is not working because you are using an old version of Elementor."
 msgstr ""
 
-#: sky-elementor-addons.php:159
+#: sky-elementor-addons.php:170
 msgid "Update Elementor Now"
 msgstr ""
 

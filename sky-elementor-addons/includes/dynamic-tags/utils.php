@@ -264,6 +264,51 @@ trait UtilsTrait {
 		return $user_id;
 	}
 
+	/**
+	 * Whether a user's private data (email, user meta) may be printed by this tag.
+	 *
+	 * The user ID comes from tag settings, and whoever edits the page writes those settings,
+	 * so a Contributor could point the tag at an administrator. Allowed when the user is the
+	 * viewer, when the viewer may edit that user, or, on the public front end only, when the
+	 * author of the document holding the tag may edit that user (an admin-built page).
+	 *
+	 * @param int $user_id Target user ID.
+	 * @return bool
+	 */
+	protected function can_show_private_user_data( $user_id ) {
+		$user_id = absint( $user_id );
+
+		if ( ! $user_id ) {
+			return false;
+		}
+
+		if ( get_current_user_id() === $user_id || current_user_can( 'edit_user', $user_id ) ) {
+			return true;
+		}
+
+		// In the editor, preview and AJAX the viewer is the one who wrote the settings.
+		$elementor = \Elementor\Plugin::$instance;
+		if ( wp_doing_ajax() || is_preview() || $elementor->editor->is_edit_mode() || $elementor->preview->is_preview_mode() ) {
+			return false;
+		}
+
+		$document  = $elementor->documents->get_current();
+		$source_id = $document ? $document->get_main_id() : get_the_ID();
+		$author_id = $source_id ? (int) get_post_field( 'post_author', $source_id ) : 0;
+
+		return $author_id && user_can( $author_id, 'edit_user', $user_id );
+	}
+
+	/**
+	 * Encode shortcode brackets so visitor input printed by a tag is never run by do_shortcode().
+	 *
+	 * @param string $text Text that came from the request.
+	 * @return string
+	 */
+	protected function neutralize_shortcodes( $text ) {
+		return str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], (string) $text );
+	}
+
 	protected function get_product_id(): ?int {
 		$settings   = $this->get_settings();
 		$product_id = $settings['sky_product_id'] ?? null;

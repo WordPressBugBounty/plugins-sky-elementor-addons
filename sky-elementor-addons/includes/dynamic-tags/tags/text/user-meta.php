@@ -65,6 +65,11 @@ class Dynamic_Tag_User_Meta extends \Elementor\Core\DynamicTags\Tag {
 			return;
 		}
 
+		// Private data: never protected keys or login sessions, and only for an allowed user.
+		if ( is_protected_meta( $user_meta_key, 'user' ) || 'session_tokens' === $user_meta_key || ! $this->can_show_private_user_data( $user_id ) ) {
+			return;
+		}
+
 		echo wp_kses_post( get_user_meta( $user_id, $user_meta_key, true ) );
 	}
 }

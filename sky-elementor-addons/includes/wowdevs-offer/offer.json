@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "rules": {"quiet_days": 3, "max_closes": 3},
   "labels": {"button": "Claim Deal", "trust": "14-day money-back guarantee", "ends_in": "Ends in"},
   "campaigns": [
@@ -21,7 +21,8 @@
     "anti-adblock": {"name": "Ultimate Anti AdBlock Pro", "url": "https://wowdevs.com/plugins/anti-adblock"},
     "smart-cart": {"name": "all wowDevs Pro plugins", "url": "https://wowdevs.com/"},
     "tidy-terms": {"name": "all wowDevs Pro plugins", "url": "https://wowdevs.com/"},
-    "dynamic-tags": {"name": "all wowDevs Pro plugins", "url": "https://wowdevs.com/"}
+    "dynamic-tags": {"name": "all wowDevs Pro plugins", "url": "https://wowdevs.com/"},
+    "responsive-visibility": {"name": "all wowDevs Pro plugins", "url": "https://wowdevs.com/"}
   },
   "bundle": {"name": "all wowDevs Pro plugins", "url": "https://wowdevs.com/"},
   "all_deals": {"name": "View all deals", "url": "https://wowdevs.com/"},

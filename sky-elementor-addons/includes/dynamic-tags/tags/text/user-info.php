@@ -82,7 +82,9 @@ class Dynamic_Tag_User_Info extends \Elementor\Core\DynamicTags\Tag {
 				echo esc_html( $user->display_name );
 				break;
 			case 'email':
-				echo esc_html( $user->user_email );
+				if ( $this->can_show_private_user_data( $user_id ) ) {
+					echo esc_html( $user->user_email );
+				}
 				break;
 			case 'website':
 				echo esc_html( $user->user_url );
