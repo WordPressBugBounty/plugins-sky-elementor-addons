@@ -1,3 +1,14 @@
+= 4.3.2 [1st December 2026] =
+
+* Fixed: Unauthenticated shortcode execution via Archive Title dynamic tag on search pages (Thanks to Booganteng)
+* Fixed: Contributor+ stored XSS via element ID in Animated Gradient Background (Thanks to Santh)
+* Fixed: Contributors could read user emails via User URL, Post Author & ACF dynamic tags (Thanks to Pham Cong Lap)
+* Fixed: Contributors could list non-public post types (e.g. coupons) in post widgets (Thanks to AndrewN)
+* Fixed: Contributor+ stored XSS via element ID in Image Compare entry animation
+* Fixed: Visitors could read ACF repeater rows of private posts via preview_id (Accordion, Slider & 2 more)
+* Fixed: Contributors could read draft or private posts, products & terms via dynamic tags with a selected ID
+* Improved: Dynamic tags no longer read protected meta keys unless the user may edit that item
+
 = 4.3.1 [26th November 2026] =
 
 * Fixed: Unauthenticated shortcode execution via Request Parameter & Search Query dynamic tags (Thanks to Santh)

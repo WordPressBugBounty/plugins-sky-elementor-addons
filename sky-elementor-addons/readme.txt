@@ -1,15 +1,15 @@
 === Sky Addons for Elementor – 160+ Widgets, GSAP Animations, Templates & Theme Builder ===
 Plugin Name: Sky Addons for Elementor
-Version: 4.3.1
+Version: 4.3.2
 Author: wowDevs
 Author URI: https://wowdevs.com/
 Contributors: wowdevs, bdkoder, mizan42047
 Tags: elementor addons, header footer builder, gsap, animation, templates
 Donate link: https://skyaddons.com/pricing/
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.3.1
+Stable tag: 4.3.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -377,6 +377,17 @@ Development happens on GitHub:
 23. Every demo page is a real page built with Sky Addons, and every one of them can be imported and edited.
 
 == Changelog ==
+
+= 4.3.2 [1st December 2026] =
+
+* Fixed: Unauthenticated shortcode execution via Archive Title dynamic tag on search pages (Thanks to Booganteng)
+* Fixed: Contributor+ stored XSS via element ID in Animated Gradient Background (Thanks to Santh)
+* Fixed: Contributors could read user emails via User URL, Post Author & ACF dynamic tags (Thanks to Pham Cong Lap)
+* Fixed: Contributors could list non-public post types (e.g. coupons) in post widgets (Thanks to AndrewN)
+* Fixed: Contributor+ stored XSS via element ID in Image Compare entry animation
+* Fixed: Visitors could read ACF repeater rows of private posts via preview_id (Accordion, Slider & 2 more)
+* Fixed: Contributors could read draft or private posts, products & terms via dynamic tags with a selected ID
+* Improved: Dynamic tags no longer read protected meta keys unless the user may edit that item
 
 = 4.3.1 [26th November 2026] =
 

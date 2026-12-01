@@ -138,7 +138,8 @@ class Dynamic_Tag_User_Avatar extends Data_Tag {
 
 			case 'meta':
 				$meta_key = $this->get_settings( 'sky_meta_key' );
-				if ( ! $meta_key ) {
+				// User ID and key come from tag settings: no protected keys, only an allowed user.
+				if ( ! $meta_key || is_protected_meta( $meta_key, 'user' ) || ! $this->can_show_private_user_data( $user_id ) ) {
 					return $this->get_settings( 'fallback' );
 				}
 

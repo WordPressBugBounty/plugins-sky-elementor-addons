@@ -1501,7 +1501,12 @@ var widgetGlorySlider = function ($scope, $) {
                 var duration = $settings.entryAnimationDuration || 800;
                 var ease = $settings.smoothingEase || 'ease-out';
                 var keyframeStyle = '@keyframes sa-ic-fade-in { from { opacity: 0; } to { opacity: 1; } }';
-                $('<style id="sa-ic-anim-' + $settings.id + '">' + keyframeStyle + '</style>').appendTo('head');
+                // Build the <style> as a node: $settings.id holds the editor-saved element id,
+                // so it must never be concatenated into an HTML string.
+                var styleEl = document.createElement('style');
+                styleEl.id = 'sa-ic-anim-' + $settings.id;
+                styleEl.textContent = keyframeStyle;
+                document.head.appendChild(styleEl);
                 $(element).find('.icv__control').css('animation', 'sa-ic-fade-in ' + duration + 'ms ' + ease + ' forwards');
             }
         });
@@ -4960,33 +4965,34 @@ var widgetStellarSlider = function ($scope, $) {
 
             onElementChange: debounce(function (prop) {
                 if (prop.indexOf('sa_agbg_') !== -1) {
-                    if ($('#' + this.Granim).length) {
-                        $('#' + this.Granim).remove();
+                    if (this.$canvas) {
+                        this.$canvas.remove();
+                        this.$canvas = null;
                     }
                     this.run();
                 }
             }, 400),
 
             run: function () {
+                // Never put the element ID into a selector or an HTML string: it is saved by
+                // whoever edits the page, so it may hold quotes or markup. Use this.$element.
                 var options = this.getDefaultSettings(),
-                    elementID = this.getID(),
-                    elementContainer = $('.elementor-element-' + elementID),
-                    element = 'sa-agbg-' + elementID;
+                    elementContainer = this.$element;
 
                 if (this.settings('enable') !== 'yes') {
                     return;
                 }
 
-                if ($(this.$element).hasClass('elementor-widget')) {
-                    elementContainer = $('.elementor-element-' + elementID + ' > :first-child');
+                if (this.$element.hasClass('elementor-widget')) {
+                    elementContainer = this.$element.children().first();
                     elementContainer.css({
                         'position': 'relative',
                         'overflow': 'hidden',
                     });
                 }
 
-                if ($(this.$element).hasClass('elementor-column')) {
-                    elementContainer = $('.elementor-element-' + elementID).find('.elementor-column-wrap');
+                if (this.$element.hasClass('elementor-column')) {
+                    elementContainer = this.$element.find('.elementor-column-wrap');
                     elementContainer.css({
                         // 'position' : 'relative',
                         'overflow': 'hidden',
@@ -5021,9 +5027,16 @@ var widgetStellarSlider = function ($scope, $) {
                     gradients = gradients.map(function (g) { return [g[0], g[g.length - 1]]; });
                 }
 
-                elementContainer.prepend('<canvas id="' + element + '" class="sa-animated-gradient-bg sa-d-block sa-w-100 sa-h-100"></canvas>');
+                // Build the canvas as a node and keep a reference; Granim takes the element itself.
+                var $canvas = $('<canvas>', { 'class': 'sa-animated-gradient-bg sa-d-block sa-w-100 sa-h-100' });
 
-                $('#' + element).css({
+                // The id is still needed by the style controls (#sa-agbg-{{ID}}). Set as a DOM
+                // property it is plain text, never parsed as HTML.
+                $canvas[0].id = 'sa-agbg-' + this.getID();
+
+                elementContainer.first().prepend($canvas);
+
+                $canvas.css({
                     'position': 'absolute',
                     'top': 0,
                     'right': 0,
@@ -5032,7 +5045,8 @@ var widgetStellarSlider = function ($scope, $) {
                     'pointer-events': 'none',
                 });
 
-                options.element = '#' + element;
+                this.$canvas = $canvas;
+                options.element = $canvas[0];
                 options.isPausedWhenNotInView = this.settings('pause_on_scroll') !== 'no';
 
                 if (this.settings('direction')) {
@@ -5063,7 +5077,6 @@ var widgetStellarSlider = function ($scope, $) {
                 }
 
                 granimInstance = new Granim(options);
-                this.Granim = element;
             }
         });
 
@@ -5201,7 +5214,8 @@ var widgetStellarSlider = function ($scope, $) {
                     return;
                 }
 
-                var elementContainer = $('.elementor-element-' + this.getID()),
+                // Use the handler's own element, never a selector built from the saved ID.
+                var elementContainer = this.$element,
                     applyElements    = this.settings('apply_elements') || 'select_widgets',
                     groups           = this.getTargetGroups(elementContainer),
                     self             = this,
@@ -5522,7 +5536,8 @@ var widgetStellarSlider = function ($scope, $) {
                 }
 
                 if (this.$element.hasClass('elementor-widget')) {
-                    element = $('.elementor-element-' + elementID).get(0);
+                    // Use the handler's own element, never a selector built from the saved ID.
+                    element = this.$element.get(0);
                 }
 
                 if (!element) {
@@ -5699,8 +5714,9 @@ var widgetStellarSlider = function ($scope, $) {
       run: function () {
         var options = this.getDefaultSettings(),
           elementID = this.getID(),
-          elementContainer = $('.elementor-element-' + elementID),
-          element = $('.elementor-element-' + elementID);
+          // Use the handler's own element, never a selector built from the saved ID.
+          elementContainer = this.$element,
+          element = this.$element;
 
         if (this.settings('enable') !== 'yes') {
           return;
@@ -5711,7 +5727,7 @@ var widgetStellarSlider = function ($scope, $) {
         }
 
         if ($(this.$element).hasClass('elementor-column')) {
-          elementContainer = $('.elementor-element-' + elementID).find('.elementor-column-wrap');
+          elementContainer = this.$element.find('.elementor-column-wrap');
           element = elementContainer;
           elementContainer.css({ 'position': 'relative' });
         }
@@ -6436,32 +6452,28 @@ var widgetStellarSlider = function ($scope, $) {
 }(jQuery));
 
 ;jQuery('body').on('click', '.sa-element-link', function () {
-    var timeout,
-        $element = jQuery(this),
-        data = $element.data('sa-element-link'),
-        id = 'sa-element-link-' + $element.data('id'),
-        idSelector = '#' + id;
+    var $element = jQuery(this),
+        data = $element.data('sa-element-link');
 
-    if (jQuery(idSelector).length === 0) {
-        var options = {
-            href: data.url,
-            target: data.is_external ? '_blank' : '_self',
-            class: 'sa-d-none',
-            id: id,
-            rel: data.nofollow ? 'nofollow noreferrer' : ''
-        };
-
-        jQuery('body').append(
-            jQuery(document.createElement('a')).prop(options)
-        );
-
-        jQuery(idSelector)[0].click();
-
-        timeout = setTimeout(function () {
-            jQuery('body').find(idSelector).remove();
-            clearTimeout(timeout);
-        }, 1000);
-
+    // Keep a reference to the temporary link instead of finding it again with a selector
+    // built from the saved element ID (that ID is editable and may hold selector syntax).
+    if ($element.data('saLinkBusy') || !data || !data.url) {
+        return;
     }
 
+    var $link = jQuery(document.createElement('a')).prop({
+        href: data.url,
+        target: data.is_external ? '_blank' : '_self',
+        className: 'sa-d-none',
+        rel: data.nofollow ? 'nofollow noreferrer' : ''
+    });
+
+    $element.data('saLinkBusy', true);
+    jQuery('body').append($link);
+    $link[0].click();
+
+    setTimeout(function () {
+        $link.remove();
+        $element.removeData('saLinkBusy');
+    }, 1000);
 });

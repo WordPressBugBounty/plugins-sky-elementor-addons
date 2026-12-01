@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sky Addons for Elementor 4.3.1\n"
+"Project-Id-Version: Sky Addons for Elementor 4.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sky-elementor-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T00:00:40+00:00\n"
+"POT-Creation-Date: 2026-11-30T20:15:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sky-elementor-addons\n"
@@ -2202,7 +2202,7 @@ msgid "Current Post"
 msgstr ""
 
 #: includes/controls/group-query/group-control.php:150
-#: includes/controls/group-query/group-control.php:766
+#: includes/controls/group-query/group-control.php:793
 msgid "Manual Selection"
 msgstr ""
 
@@ -2498,11 +2498,11 @@ msgstr ""
 msgid "Give your Query a custom unique id to allow server side filtering"
 msgstr ""
 
-#: includes/controls/group-query/group-control.php:767
+#: includes/controls/group-query/group-control.php:794
 msgid "Current Query"
 msgstr ""
 
-#: includes/controls/group-query/group-control.php:768
+#: includes/controls/group-query/group-control.php:795
 msgid "Related"
 msgstr ""
 
@@ -2967,7 +2967,7 @@ msgstr ""
 msgid "Search Results for: %s"
 msgstr ""
 
-#: includes/dynamic-tags/tags/text/archive-title.php:68
+#: includes/dynamic-tags/tags/text/archive-title.php:69
 msgid "Blog"
 msgstr ""
 
@@ -4311,7 +4311,7 @@ msgstr ""
 msgid "Leave blank to use current product"
 msgstr ""
 
-#: includes/dynamic-tags/utils.php:386
+#: includes/dynamic-tags/utils.php:455
 msgid "Options"
 msgstr ""
 
@@ -9020,7 +9020,7 @@ msgstr ""
 msgid "Pagination Active Color"
 msgstr ""
 
-#: modules/advanced-slider/widgets/advanced-slider.php:2986
+#: modules/advanced-slider/widgets/advanced-slider.php:2987
 #: modules/content-switcher/widgets/content-switcher.php:1067
 msgid "Sorry, You are doing something wrong!"
 msgstr ""

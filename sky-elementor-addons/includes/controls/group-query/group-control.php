@@ -698,10 +698,37 @@ trait Group_Control {
 	}
 
 	/**
-	 * @return mixed
+	 * The Source setting, limited to the values the control offers.
+	 *
+	 * The saved value is whatever the page editor sent, not only the dropdown options, so a
+	 * Contributor could store a non-public type (e.g. shop_coupon) and list it in a preview.
+	 * Anything outside the offered list falls back to 'post', unless the current user may
+	 * edit that post type anyway.
+	 *
+	 * @return string
 	 */
 	private function getGroupControlQueryPostType() {
-		return $this->get_settings_for_display( 'posts_source' );
+		$post_type = $this->get_settings_for_display( 'posts_source' );
+
+		if ( ! is_string( $post_type ) || '' === $post_type ) {
+			return 'post';
+		}
+
+		// The widget's own option list (Pro widgets replace it, e.g. EDD 'download').
+		$control = $this->get_controls( 'posts_source' );
+		$offered = ! empty( $control['options'] ) && is_array( $control['options'] ) ? $control['options'] : $this->getGroupControlQueryPostTypes();
+
+		if ( array_key_exists( $post_type, $offered ) ) {
+			return $post_type;
+		}
+
+		$type_object = get_post_type_object( $post_type );
+
+		if ( $type_object && current_user_can( $type_object->cap->edit_posts ) ) {
+			return $post_type;
+		}
+
+		return 'post';
 	}
 
 

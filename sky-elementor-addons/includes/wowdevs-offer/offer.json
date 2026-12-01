@@ -1,11 +1,11 @@
 {
-  "revision": 7,
+  "revision": 8,
   "rules": {"quiet_days": 3, "max_closes": 3},
   "labels": {"button": "Claim Deal", "trust": "14-day money-back guarantee", "ends_in": "Ends in"},
   "campaigns": [
-    {"id": "bf26", "name": "Black Friday", "start": "2026-11-16", "end": "2026-11-29", "max_pct": 80, "accent": "#00ffff", "coupon": ""},
-    {"id": "cm26", "name": "Cyber Monday", "start": "2026-11-30", "end": "2026-12-10", "max_pct": 80, "accent": "#ff4fd8", "coupon": ""},
-    {"id": "ny27", "name": "New Year", "start": "2026-12-25", "end": "2027-01-07", "max_pct": 80, "accent": "#ffc83d", "coupon": ""}
+    {"id": "bf26", "name": "Black Friday", "start": "2026-11-16", "end": "2026-11-29", "max_pct": 85, "accent": "#00ffff", "coupon": ""},
+    {"id": "cm26", "name": "Cyber Monday", "start": "2026-11-30", "end": "2026-12-10", "max_pct": 85, "accent": "#ff4fd8", "coupon": ""},
+    {"id": "ny27", "name": "New Year", "start": "2026-12-25", "end": "2027-01-07", "max_pct": 85, "accent": "#ffc83d", "coupon": ""}
   ],
   "waves": [
     {"key": "live", "offset": 0, "dashboard": true, "title": "{name} Sale", "line": "Our lowest price of the year on {product}."},

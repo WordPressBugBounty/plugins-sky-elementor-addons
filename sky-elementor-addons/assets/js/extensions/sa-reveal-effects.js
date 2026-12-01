@@ -80,7 +80,8 @@
                 }
 
                 if (this.$element.hasClass('elementor-widget')) {
-                    element = $('.elementor-element-' + elementID).get(0);
+                    // Use the handler's own element, never a selector built from the saved ID.
+                    element = this.$element.get(0);
                 }
 
                 if (!element) {
