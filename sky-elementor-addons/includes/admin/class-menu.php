@@ -132,6 +132,14 @@ class Menu {
 			'plugin_layout',
 		] );
 
+		// Form Entries data lives in Pro (5.0.4+); show the link only when that code is loaded.
+		if ( class_exists( '\SkyAddonsPro\Form_Entries\Form_Entries' ) ) {
+			add_submenu_page( $parent_slug, esc_html__( 'Form Entries', 'sky-elementor-addons' ), esc_html__( 'Form Entries', 'sky-elementor-addons' ), $capability, $parent_slug . '#form_entries', [
+				$this,
+				'plugin_layout',
+			] );
+		}
+
 		add_submenu_page( $parent_slug, esc_html__( 'Advanced', 'sky-elementor-addons' ), esc_html__( 'Advanced', 'sky-elementor-addons' ), $capability, $parent_slug . '#advanced', [
 			$this,
 			'plugin_layout',

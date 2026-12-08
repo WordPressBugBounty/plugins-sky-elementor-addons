@@ -185,6 +185,9 @@
         });
 
 
+        // Atomic (V4) elements: the bridge runs this same handler (includes/atomic in Sky Addons Core).
+        (window.SkyAddonsAtomic = window.SkyAddonsAtomic || { handlers: {} }).handlers['floating-effects'] = FloatingEffects;
+
         elementorFrontend.hooks.addAction('frontend/element_ready/widget', function ($scope) {
             elementorFrontend.elementsHandler.addHandler(FloatingEffects, {
                 $element: $scope

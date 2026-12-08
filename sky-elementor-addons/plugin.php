@@ -149,6 +149,27 @@ class Sky_Addons_Plugin {
 		 */
 		require_once SKY_ADDONS_INC_PATH . 'theme-builder/class-theme-builder.php';
 
+		// A template that (via Sky widgets) shows itself again renders nothing instead of a fatal.
+		require_once SKY_ADDONS_INC_PATH . 'class-template-recursion-guard.php';
+		\Sky_Addons\Includes\Template_Recursion_Guard::init();
+
+		/**
+		 * Atomic (Elementor V4) styles for templates Sky renders.
+		 * Feature-detected: does nothing on Elementor without the atomic module.
+		 */
+		require_once SKY_ADDONS_INC_PATH . 'atomic/class-atomic-template-styles.php';
+		require_once SKY_ADDONS_INC_PATH . 'atomic/class-atomic-extensions.php'; // Extension ports register into it.
+		$sky_atomic_boot = static function () {
+			if ( \Sky_Addons\Includes\Atomic\Atomic_Template_Styles::is_supported() ) {
+				\Sky_Addons\Includes\Atomic\Atomic_Template_Styles::instance();
+			}
+		};
+		if ( did_action( 'elementor/init' ) ) {
+			$sky_atomic_boot();
+		} else {
+			add_action( 'elementor/init', $sky_atomic_boot );
+		}
+
 		/**
 		 * Features
 		 */

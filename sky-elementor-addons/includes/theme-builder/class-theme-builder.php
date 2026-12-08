@@ -414,6 +414,15 @@ class Theme_Builder {
 	}
 
 	/**
+	 * Template IDs resolved for Custom Hooks on this request.
+	 *
+	 * @return int[]
+	 */
+	public static function custom_hook_ids() {
+		return array_values( (array) self::instance()->custom_hooks );
+	}
+
+	/**
 	 * Render a resolved Theme Builder template.
 	 *
 	 * Every template file in templates/ calls this, so the Elementor guard, the

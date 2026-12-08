@@ -657,14 +657,23 @@ video {
 .sky-addons .top-4 {
   top: 1rem;
 }
+.sky-addons .top-full {
+  top: 100%;
+}
 .sky-addons .z-10 {
   z-index: 10;
 }
 .sky-addons .z-30 {
   z-index: 30;
 }
+.sky-addons .z-40 {
+  z-index: 40;
+}
 .sky-addons .z-50 {
   z-index: 50;
+}
+.sky-addons .z-\[100000\] {
+  z-index: 100000;
 }
 .sky-addons .z-\[99999\] {
   z-index: 99999;
@@ -761,6 +770,9 @@ video {
 }
 .sky-addons .mr-0 {
   margin-right: 0px;
+}
+.sky-addons .mr-1 {
+  margin-right: 0.25rem;
 }
 .sky-addons .mr-2 {
   margin-right: 0.5rem;
@@ -1025,17 +1037,32 @@ video {
 .sky-addons .min-w-56 {
   min-width: 14rem;
 }
+.sky-addons .min-w-\[1\.25rem\] {
+  min-width: 1.25rem;
+}
+.sky-addons .min-w-\[13rem\] {
+  min-width: 13rem;
+}
+.sky-addons .min-w-\[16rem\] {
+  min-width: 16rem;
+}
 .sky-addons .min-w-\[200px\] {
   min-width: 200px;
 }
 .sky-addons .min-w-\[36rem\] {
   min-width: 36rem;
 }
+.sky-addons .min-w-full {
+  min-width: 100%;
+}
 .sky-addons .max-w-2xl {
   max-width: 42rem;
 }
 .sky-addons .max-w-3xl {
   max-width: 48rem;
+}
+.sky-addons .max-w-4xl {
+  max-width: 56rem;
 }
 .sky-addons .max-w-5xl {
   max-width: 64rem;
@@ -1046,8 +1073,17 @@ video {
 .sky-addons .max-w-\[1400px\] {
   max-width: 1400px;
 }
+.sky-addons .max-w-\[14rem\] {
+  max-width: 14rem;
+}
 .sky-addons .max-w-\[8rem\] {
   max-width: 8rem;
+}
+.sky-addons .max-w-full {
+  max-width: 100%;
+}
+.sky-addons .max-w-lg {
+  max-width: 32rem;
 }
 .sky-addons .max-w-md {
   max-width: 28rem;
@@ -1292,6 +1328,9 @@ video {
 .sky-addons .whitespace-nowrap {
   white-space: nowrap;
 }
+.sky-addons .whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
 .sky-addons .break-words {
   overflow-wrap: break-word;
 }
@@ -1399,6 +1438,10 @@ video {
 .sky-addons .border-indigo-600 {
   --tw-border-opacity: 1;
   border-color: rgb(79 70 229 / var(--tw-border-opacity, 1));
+}
+.sky-addons .border-purple-100 {
+  --tw-border-opacity: 1;
+  border-color: rgb(243 232 255 / var(--tw-border-opacity, 1));
 }
 .sky-addons .border-purple-200 {
   --tw-border-opacity: 1;
@@ -1543,6 +1586,9 @@ video {
 .sky-addons .bg-gray-50\/60 {
   background-color: rgb(249 250 251 / 0.6);
 }
+.sky-addons .bg-gray-50\/70 {
+  background-color: rgb(249 250 251 / 0.7);
+}
 .sky-addons .bg-gray-700 {
   --tw-bg-opacity: 1;
   background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
@@ -1554,6 +1600,9 @@ video {
 .sky-addons .bg-gray-900 {
   --tw-bg-opacity: 1;
   background-color: rgb(17 24 39 / var(--tw-bg-opacity, 1));
+}
+.sky-addons .bg-gray-900\/60 {
+  background-color: rgb(17 24 39 / 0.6);
 }
 .sky-addons .bg-green-100 {
   --tw-bg-opacity: 1;
@@ -1631,6 +1680,10 @@ video {
 .sky-addons .bg-red-50 {
   --tw-bg-opacity: 1;
   background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
+}
+.sky-addons .bg-red-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
 }
 .sky-addons .bg-red-600 {
   --tw-bg-opacity: 1;
@@ -1807,6 +1860,9 @@ video {
 .sky-addons .bg-center {
   background-position: center;
 }
+.sky-addons .fill-current {
+  fill: currentColor;
+}
 .sky-addons .stroke-gray-100 {
   stroke: #f3f4f6;
 }
@@ -1969,6 +2025,9 @@ video {
 .sky-addons .pb-6 {
   padding-bottom: 1.5rem;
 }
+.sky-addons .pl-2 {
+  padding-left: 0.5rem;
+}
 .sky-addons .pl-5 {
   padding-left: 1.25rem;
 }
@@ -1980,6 +2039,9 @@ video {
 }
 .sky-addons .pr-3 {
   padding-right: 0.75rem;
+}
+.sky-addons .pr-7 {
+  padding-right: 1.75rem;
 }
 .sky-addons .pr-8 {
   padding-right: 2rem;
@@ -2019,6 +2081,9 @@ video {
 }
 .sky-addons .text-start {
   text-align: start;
+}
+.sky-addons .align-top {
+  vertical-align: top;
 }
 .sky-addons .align-\[-0\.15em\] {
   vertical-align: -0.15em;
@@ -2149,6 +2214,10 @@ video {
 .sky-addons .text-\[\#8441A4\] {
   --tw-text-opacity: 1;
   color: rgb(132 65 164 / var(--tw-text-opacity, 1));
+}
+.sky-addons .text-amber-400 {
+  --tw-text-opacity: 1;
+  color: rgb(251 191 36 / var(--tw-text-opacity, 1));
 }
 .sky-addons .text-amber-500 {
   --tw-text-opacity: 1;
@@ -2422,6 +2491,9 @@ video {
 .sky-addons .opacity-50 {
   opacity: 0.5;
 }
+.sky-addons .opacity-60 {
+  opacity: 0.6;
+}
 .sky-addons .opacity-70 {
   opacity: 0.7;
 }
@@ -2614,6 +2686,9 @@ video {
 .sky-addons .first\:border-l-0:first-child {
   border-left-width: 0px;
 }
+.sky-addons .first\:pt-0:first-child {
+  padding-top: 0px;
+}
 .sky-addons .last\:border-0:last-child {
   border-width: 0px;
 }
@@ -2745,6 +2820,10 @@ video {
   --tw-text-opacity: 1;
   color: rgb(132 65 164 / var(--tw-text-opacity, 1));
 }
+.sky-addons .hover\:text-amber-400:hover {
+  --tw-text-opacity: 1;
+  color: rgb(251 191 36 / var(--tw-text-opacity, 1));
+}
 .sky-addons .hover\:text-amber-900:hover {
   --tw-text-opacity: 1;
   color: rgb(120 53 15 / var(--tw-text-opacity, 1));
@@ -2844,6 +2923,9 @@ video {
 .sky-addons .focus\:border-violet-400:focus {
   --tw-border-opacity: 1;
   border-color: rgb(167 139 250 / var(--tw-border-opacity, 1));
+}
+.sky-addons .focus\:opacity-100:focus {
+  opacity: 1;
 }
 .sky-addons .focus\:shadow-none:focus {
   --tw-shadow: 0 0 #0000;
@@ -3017,6 +3099,9 @@ video {
 .sky-addons :is(.group\/card:hover .group-hover\/card\:opacity-100) {
   opacity: 1;
 }
+.sky-addons :is(.group:hover .group-hover\:opacity-100) {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: reduce) {
 
   .sky-addons .motion-reduce\:transition-none {
@@ -3080,6 +3165,9 @@ video {
 .sky-addons .dark\:border-purple-800:is(.dark *) {
   --tw-border-opacity: 1;
   border-color: rgb(107 33 168 / var(--tw-border-opacity, 1));
+}
+.sky-addons .dark\:border-purple-900\/40:is(.dark *) {
+  border-color: rgb(88 28 135 / 0.4);
 }
 .sky-addons .dark\:border-red-800:is(.dark *) {
   --tw-border-opacity: 1;
@@ -3210,6 +3298,9 @@ video {
 .sky-addons .dark\:bg-green-900\/20:is(.dark *) {
   background-color: rgb(20 83 45 / 0.2);
 }
+.sky-addons .dark\:bg-green-900\/30:is(.dark *) {
+  background-color: rgb(20 83 45 / 0.3);
+}
 .sky-addons .dark\:bg-green-950\/40:is(.dark *) {
   background-color: rgb(5 46 22 / 0.4);
 }
@@ -3260,6 +3351,9 @@ video {
 }
 .sky-addons .dark\:bg-red-900\/20:is(.dark *) {
   background-color: rgb(127 29 29 / 0.2);
+}
+.sky-addons .dark\:bg-red-900\/30:is(.dark *) {
+  background-color: rgb(127 29 29 / 0.3);
 }
 .sky-addons .dark\:bg-red-950:is(.dark *) {
   --tw-bg-opacity: 1;
@@ -3651,6 +3745,10 @@ video {
     margin-bottom: 0px;
   }
 
+  .sky-addons .sm\:ml-auto {
+    margin-left: auto;
+  }
+
   .sky-addons .sm\:block {
     display: block;
   }
@@ -3697,6 +3795,10 @@ video {
 
   .sky-addons .sm\:justify-between {
     justify-content: space-between;
+  }
+
+  .sky-addons .sm\:p-12 {
+    padding: 3rem;
   }
 
   .sky-addons .sm\:p-6 {
@@ -3804,6 +3906,10 @@ video {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .sky-addons .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .sky-addons .lg\:flex-row {
     flex-direction: row;
   }
@@ -3814,6 +3920,10 @@ video {
 
   .sky-addons .lg\:justify-between {
     justify-content: space-between;
+  }
+
+  .sky-addons .lg\:border-r {
+    border-right-width: 1px;
   }
 
   .sky-addons .lg\:p-6 {
@@ -3845,6 +3955,22 @@ video {
     top: 2.5rem;
   }
 
+  .sky-addons .xl\:flex {
+    display: flex;
+  }
+
+  .sky-addons .xl\:w-40 {
+    width: 10rem;
+  }
+
+  .sky-addons .xl\:w-56 {
+    width: 14rem;
+  }
+
+  .sky-addons .xl\:w-64 {
+    width: 16rem;
+  }
+
   .sky-addons .xl\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3859,6 +3985,22 @@ video {
 
   .sky-addons .xl\:flex-row {
     flex-direction: row;
+  }
+
+  .sky-addons .xl\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .sky-addons .xl\:items-end {
+    align-items: flex-end;
+  }
+
+  .sky-addons .xl\:justify-between {
+    justify-content: space-between;
+  }
+
+  .sky-addons .xl\:self-end {
+    align-self: flex-end;
   }
 
   .sky-addons .xl\:p-8 {

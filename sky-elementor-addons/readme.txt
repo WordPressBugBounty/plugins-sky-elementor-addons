@@ -1,6 +1,6 @@
 === Sky Addons for Elementor – 160+ Widgets, GSAP Animations, Templates & Theme Builder ===
 Plugin Name: Sky Addons for Elementor
-Version: 4.3.2
+Version: 4.3.3
 Author: wowDevs
 Author URI: https://wowdevs.com/
 Contributors: wowdevs, bdkoder, mizan42047
@@ -9,7 +9,7 @@ Donate link: https://skyaddons.com/pricing/
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.3.2
+Stable tag: 4.3.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -377,6 +377,14 @@ Development happens on GitHub:
 23. Every demo page is a real page built with Sky Addons, and every one of them can be imported and edited.
 
 == Changelog ==
+
+= 4.3.3 [7th December 2026] =
+
+* Added: Form Entries tab in the dashboard to filter, read, export & resend form submissions (Pro)
+* Added: Floating Effects now works on Elementor V4 (atomic) widgets
+* Fixed: Elementor V4 styles missing in Loop Grid, Loop Carousel, Tabs & Theme Builder (Thanks to Namneesh Bharti)
+* Fixed: PHP warning from Floating Effects on Elementor V4 (atomic) elements
+* Fixed: Page crash when two templates show each other in a loop (e.g. Loop Grid template A → B → A)
 
 = 4.3.2 [1st December 2026] =
 
