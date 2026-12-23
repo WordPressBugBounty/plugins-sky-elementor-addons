@@ -378,7 +378,7 @@ class Importer {
 			update_option( 'elementor_active_kit', $backup['active_kit'] );
 		}
 
-		if ( $restore && get_stylesheet() !== $backup['theme'] && wp_get_theme( $backup['theme'] )->exists() ) {
+		if ( $restore && current_user_can( 'switch_themes' ) && get_stylesheet() !== $backup['theme'] && wp_get_theme( $backup['theme'] )->exists() ) {
 			switch_theme( $backup['theme'] );
 		}
 

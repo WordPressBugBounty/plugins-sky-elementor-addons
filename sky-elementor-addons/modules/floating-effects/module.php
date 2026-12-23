@@ -660,7 +660,7 @@ class Module extends Module_Base {
 	public function widget_floating_ef_before_render( $widget ) {
 			$settings = $widget->get_settings_for_display();
 		if ( 'yes' === ( $settings['sa_floating_ef_enable'] ?? '' ) ) {
-				wp_enqueue_script( 'anime' );
+				wp_enqueue_script( 'sky-addons-anime' );
 				wp_enqueue_script( 'sa-floating-effects' );
 		}
 	}
@@ -737,7 +737,7 @@ class Module extends Module_Base {
 			'enable'  => 'sa_at_float_enable',
 			'props'   => $props,
 			'map'     => $map,
-			'scripts' => [ 'anime', 'sa-floating-effects' ],
+			'scripts' => [ 'sky-addons-anime', 'sa-floating-effects' ],
 		];
 	}
 }

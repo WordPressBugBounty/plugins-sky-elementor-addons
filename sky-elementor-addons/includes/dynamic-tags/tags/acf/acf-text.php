@@ -238,6 +238,13 @@ class Dynamic_Tag_ACF_Text extends \Elementor\Core\DynamicTags\Tag {
 		$output = $this->apply_word_limit( $output );
 
 		// Allows post-safe HTML only — a contributor controls their own post's field values.
-		echo wp_kses_post( $output );
+		$output = wp_kses_post( $output );
+
+		// Visitors and registered users write these: encode [ ] so do_shortcode() cannot run them.
+		if ( in_array( $source, [ 'comment', 'user' ], true ) ) {
+			$output = $this->neutralize_shortcodes( $output );
+		}
+
+		echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() above.
 	}
 }

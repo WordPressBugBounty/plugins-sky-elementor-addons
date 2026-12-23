@@ -77,7 +77,10 @@ final class Core {
 		require_once SKY_ADDONS_INC_PATH . 'custom-scripts/class-custom-scripts-loader.php';
 
 		if ( is_admin() ) {
-			require_once SKY_ADDONS_INC_PATH . 'class-admin-feeds.php';
+			require_once SKY_ADDONS_INC_PATH . 'admin/class-usage-tracking.php';
+			require_once SKY_ADDONS_INC_PATH . 'admin/class-review-notice.php';
+			Admin\Usage_Tracking::init();
+			Admin\Review_Notice::init();
 		}
 	}
 
@@ -176,6 +179,7 @@ final class Core {
 			'pro_init'    => apply_filters( 'sky_addons_pro_init', false ),
 			'system_info' => $this->get_system_info(),
 			'post_types'  => $this->get_viewable_post_types(),
+			'usage_tracking' => Admin\Usage_Tracking::is_allowed(),
 			'current_user' => [
 				'domain'       => esc_url( home_url() ),
 				'display_name' => wp_get_current_user()->display_name,

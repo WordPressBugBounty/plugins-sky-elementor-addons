@@ -568,6 +568,14 @@ class WPML_Init {
 					'html_rows' => [ esc_html__( 'Table: Table Rows', 'sky-elementor-addons' ), 'AREA' ],
 				],
 			],
+			'sky-loop-grid' => [
+				'fields' => [
+					'filter_all_text'        => [ esc_html__( 'Loop Grid: All Text', 'sky-elementor-addons' ), 'LINE' ],
+					'filter_more_text'       => [ esc_html__( 'Loop Grid: Show More Text', 'sky-elementor-addons' ), 'LINE' ],
+					'filter_less_text'       => [ esc_html__( 'Loop Grid: Show Less Text', 'sky-elementor-addons' ), 'LINE' ],
+					'filter_no_results_text' => [ esc_html__( 'Loop Grid: No Results Text', 'sky-elementor-addons' ), 'LINE' ],
+				],
+			],
 		];
 	}
 

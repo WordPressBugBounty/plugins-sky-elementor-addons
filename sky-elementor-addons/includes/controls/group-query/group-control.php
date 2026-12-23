@@ -374,7 +374,7 @@ trait Group_Control {
 		$this->add_control(
 			'posts_only_with_featured_image',
 			[
-				'label'        => esc_html__( 'Only Featured Image Post', 'sky-elementor-addons' ) . sky_addons_control_indicator_pro(),
+				'label'        => esc_html__( 'Only Featured Image Post', 'sky-elementor-addons' ),
 				'description'  => esc_html__( 'Hide posts without a featured image.', 'sky-elementor-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
@@ -387,7 +387,7 @@ trait Group_Control {
 		$this->add_control(
 			'query_id',
 			[
-				'label'       => esc_html__( 'Query ID', 'sky-elementor-addons' ) . sky_addons_control_indicator_pro(),
+				'label'       => esc_html__( 'Query ID', 'sky-elementor-addons' ),
 				'description' => esc_html__( 'Give your Query a custom unique id to allow server side filtering', 'sky-elementor-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'separator'   => 'before',

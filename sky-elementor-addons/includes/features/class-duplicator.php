@@ -38,7 +38,7 @@ class Duplicator {
 		}
 
     // phpcs:ignore
-		if ( ! isset( $_GET['duplicate_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_GET['duplicate_nonce'] ), basename( __FILE__ ) ) ) {
+		if ( ! isset( $_GET['duplicate_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['duplicate_nonce'] ) ), basename( __FILE__ ) ) ) {
 			return;
 		}
 
@@ -50,7 +50,7 @@ class Duplicator {
 			wp_die( 'Failed. Not Found Post: ' . esc_html( $post_id ) );
 		}
 
-		if ( current_user_can( 'manage_options' ) || current_user_can( 'edit_others_posts' ) ) {
+		if ( current_user_can( 'edit_others_posts' ) && current_user_can( 'edit_post', $post_id ) ) {
 			$this->duplicate_edit_post( $post_id );
 		} elseif ( current_user_can( 'edit_posts' ) && (int) $post->post_author === $current_user_id ) {
 			$this->duplicate_edit_post( $post_id );
@@ -126,7 +126,7 @@ class Duplicator {
 	}
 
 	public function duplicate_post_link( $actions, $post ) {
-		if ( current_user_can( 'manage_options' ) || current_user_can( 'edit_others_posts' ) ) {
+		if ( current_user_can( 'edit_others_posts' ) && current_user_can( 'edit_post', $post->ID ) ) {
 			if ( 'post' === $post->post_type ) {
 				$actions['duplicate'] = '<a href="' . wp_nonce_url( 'admin.php?action=sky_duplicate_as_draft&post=' . $post->ID, basename( __FILE__ ), 'duplicate_nonce' ) . '" title="Duplicate this post" rel="permalink">' . esc_html_x( 'Duplicate Post', 'Admin String', 'sky-elementor-addons' ) . '</a>';
 			} elseif ( 'page' === $post->post_type ) {

@@ -90,6 +90,6 @@ class Dynamic_Tag_Request_Parameter extends \Elementor\Core\DynamicTags\Tag {
 		}
 		// phpcs:enable WordPress.Security.NonceVerification
 		// Visitor input: encode [ ] so do_shortcode() on the_content cannot run it.
-		echo str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], esc_html( $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_html() first.
+		echo sky_addons_neutralize_shortcodes( esc_html( $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_html() first.
 	}
 }

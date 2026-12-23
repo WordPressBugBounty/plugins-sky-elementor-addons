@@ -370,7 +370,7 @@ trait UtilsTrait {
 	 * @return string
 	 */
 	protected function neutralize_shortcodes( $text ) {
-		return str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], (string) $text );
+		return sky_addons_neutralize_shortcodes( $text );
 	}
 
 	protected function get_product_id(): ?int {

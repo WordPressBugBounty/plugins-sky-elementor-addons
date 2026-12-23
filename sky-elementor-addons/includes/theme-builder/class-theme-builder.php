@@ -30,6 +30,8 @@ class Theme_Builder {
 		add_action( 'wp', [ $this, 'apply_conditions' ] );
 		add_action( 'wp', [ $this, 'hooks' ] );
 		add_filter( 'template_include', [ $this, 'set_builder_template' ], 9999 );
+		// After Elementor's own page styles (20), so templates join them in <head>.
+		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_template_assets' ], 21 );
 	}
 
 	public function includes() {
@@ -381,6 +383,80 @@ class Theme_Builder {
 			case 'custom_hooks':
 				$this->custom_hooks[] = $template->ID;
 				break;
+		}
+	}
+
+	// ── Head assets (CLS) ─────────────────────────────────────────────────────
+
+	/**
+	 * Queue header / single / archive / 404 template CSS + widget styles in <head>.
+	 *
+	 * Without this Elementor enqueues them while the body prints, WP moves
+	 * them to the footer, and the header paints unstyled then jumps (CLS).
+	 * Mirrors what Elementor does for the page itself. Later enqueue() calls
+	 * during render are no-ops.
+	 */
+	public function enqueue_template_assets() {
+		if ( $this->is_ignorable_request() || ! class_exists( '\Elementor\Plugin' ) || Live_Preview::instance()->is_preview_request() ) {
+			return;
+		}
+
+		$elementor = \Elementor\Plugin::$instance;
+
+		if ( $elementor->preview->is_preview_mode() || ( isset( $elementor->editor ) && $elementor->editor->is_edit_mode() ) ) {
+			return;
+		}
+
+		// Above-the-fold templates only. Footer and Custom Hooks stay late on
+		// purpose: usually below the fold, and in <head> they would block paint.
+		$ids = [ $this->single_template, $this->archive_template, $this->not_found_template ];
+
+		// Canvas pages print no header (see hooks()).
+		if ( 'elementor_canvas' !== basename( (string) get_page_template_slug() ) ) {
+			$ids[] = $this->header_template;
+		}
+
+		$ids = array_unique( array_filter( array_map( 'intval', $ids ) ) );
+
+		if ( ! $ids ) {
+			return;
+		}
+
+		// Base frontend CSS; Elementor guards against a second run.
+		$elementor->frontend->enqueue_styles();
+
+		$external = 'internal' !== get_option( 'elementor_css_print_method' );
+
+		foreach ( $ids as $id ) {
+			$this->enable_template_widget_assets( $id );
+
+			// Internal mode prints the <style> inline at the template's top — already not late.
+			if ( $external && class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+				\Elementor\Core\Files\CSS\Post::create( $id )->enqueue();
+			}
+		}
+	}
+
+	/**
+	 * Widget style/script deps of one template — Elementor's private
+	 * Frontend::handle_page_assets() for a non-page document.
+	 *
+	 * @param int $id Template post ID.
+	 */
+	protected function enable_template_widget_assets( $id ) {
+		$elementor = \Elementor\Plugin::$instance;
+
+		if ( ! isset( $elementor->assets_loader ) || ! method_exists( $elementor->assets_loader, 'enable_assets' ) ) {
+			return;
+		}
+
+		// Saved by Elementor when the template is saved. Missing (template not
+		// re-saved since Elementor 3.x) → no write here; styles load at render
+		// exactly as before.
+		$assets = get_post_meta( $id, '_elementor_page_assets', true );
+
+		if ( ! empty( $assets ) && is_array( $assets ) ) {
+			$elementor->assets_loader->enable_assets( $assets );
 		}
 	}
 

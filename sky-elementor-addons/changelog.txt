@@ -1,3 +1,33 @@
+= 4.4.0 [17th December 2026] =
+
+* Fixed: Unauthenticated shortcode execution via comment name & text (Post Comments) (Thanks to Santh)
+* Fixed: Earlier shortcode fixes could be bypassed (Request Parameter, Search Query & Archive Title dynamic tags)
+* Fixed: Shortcodes in user profile fields could run (User Info, User Meta, Post Author, Archive & ACF Text tags)
+* Fixed: Comments of a private post could be shown through a custom post ID (Post Comments)
+* Added: AJAX category & custom taxonomy filter tabs with AJAX pagination (Loop Grid) (Thanks to Namneesh Bharti)
+* Added: Filter default tab, hide "All", post counts, top-level only, no-results text and shareable tab URL (Loop Grid)
+* Added: Filter "+N more" toggle with per-device visible tab limit, auto-applied on mobile (Loop Grid)
+* Added: CAPTCHA settings (Turnstile / reCAPTCHA v3) can now protect Form Builder forms (Pro)
+* Fixed: Switcher Bar background & border stretched full width instead of wrapping the buttons (Content Switcher)
+* Fixed: Filled and Font Awesome arrow icons were invisible (Momentum Slider)
+* Improved: License page shows when the license is set in wp-config.php (Pro)
+* Added: Mega menu templates are now free (Nav Menu)
+* Added: Show Content, gradient Direction and reveal CSS Selector are now free (Panel Slider & 2 extensions)
+* Added: Switch to start or stop sharing usage data, off by default (Sky Addons > Advanced > Privacy)
+* Removed: Twitter / X key fields from API Settings, no widget used them
+* Removed: Dashboard news widget, deactivation survey and the old data collection notice
+* Fixed: Inserting a template no longer passes other plugins' request data, such as a license key, to our server
+* Fixed: Table was shown as a Pro widget in the dashboard, it is free
+* Fixed: Duplicator now checks the permission for the exact post it copies
+* Fixed: SVG upload now also needs the unfiltered_html permission (SVG Support)
+* Improved: Vimeo thumbnails come from Vimeo itself (Video Player & Glory Slider)
+* Improved: Dashboard icon styles load on the Sky Addons screen only
+* Fixed: Starter Sites now also checks the theme and plugin permissions of the user
+* Fixed: Floating Effects and Grid Canvas always close their output buffer
+* Improved: Data from the template library, remote tables and changelogs is sanitized before it is saved
+* Improved: Sale banner shows on the Sky Addons screen only
+* Improved: Updated anime.js, Typed.js, Popper, Tippy.js, Plyr and 5 more libraries to current versions
+
 = 4.3.3 [7th December 2026] =
 
 * Added: Form Entries tab in the dashboard to filter, read, export & resend form submissions (Pro)

@@ -103,6 +103,7 @@ class Dynamic_Tag_Post_Author extends \Elementor\Core\DynamicTags\Tag {
 				$output = get_the_author_meta( 'display_name', $author_id );
 				break;
 		}
-		echo wp_kses_post( $this->apply_word_limit( $output ) );
+		// The author writes these fields: encode [ ] so do_shortcode() cannot run them.
+		echo $this->neutralize_shortcodes( wp_kses_post( $this->apply_word_limit( $output ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 	}
 }

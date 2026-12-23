@@ -255,7 +255,7 @@ class Loop_Carousel extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		echo '<div class="sa-loop-item swiper-slide">';
 		if ( sky_addons_can_render_template( $settings['template_id'] ) ) {
-			echo Sky_Addons_Plugin::elementor()->frontend->get_builder_content_for_display( $settings['template_id'] );
+			echo Sky_Addons_Plugin::elementor()->frontend->get_builder_content_for_display( $settings['template_id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor's own rendered template, escaped by each widget.
 		}
 		echo '</div>';
 		++$this->counter;

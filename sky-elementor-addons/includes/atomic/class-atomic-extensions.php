@@ -111,8 +111,9 @@ class Atomic_Extensions {
 	private function __construct() {
 		add_filter( 'elementor/atomic-widgets/props-schema', [ $this, 'add_schema' ], 20 );
 		add_filter( 'elementor/atomic-widgets/controls', [ $this, 'add_controls' ], 30, 2 );
-		add_action( 'elementor/frontend/before_render', [ $this, 'before_render' ] );
-		add_action( 'elementor/frontend/after_render', [ $this, 'after_render' ] );
+		// Last to open, first to close: a buffer of another plugin always encloses ours.
+		add_action( 'elementor/frontend/before_render', [ $this, 'before_render' ], PHP_INT_MAX );
+		add_action( 'elementor/frontend/after_render', [ $this, 'after_render' ], PHP_INT_MIN );
 		add_action( 'elementor/preview/enqueue_scripts', [ $this, 'enqueue_bridge' ] );
 		// Element-cache hits skip before_render, so nothing was enqueued: catch it here.
 		add_filter( 'elementor/frontend/the_content', [ $this, 'enqueue_for_content' ] );
@@ -332,9 +333,20 @@ class Atomic_Extensions {
 			}
 		}
 
-		// Only close our own buffer. If someone else's is open on top, leave everything as it
-		// is: our buffer is flushed untouched later, the element just goes without the effect.
-		if ( null === $top || ob_get_level() !== $top[4] ) {
+		if ( null === $top ) {
+			return;
+		}
+
+		// Buffers on top were left open inside this element (a child render that threw). Flush
+		// them into ours, so ours is always closed here.
+		while ( ob_get_level() > $top[4] ) {
+			if ( ! ob_end_flush() ) {
+				return;
+			}
+		}
+
+		// Someone else already closed our buffer: nothing is left to close.
+		if ( ob_get_level() !== $top[4] ) {
 			return;
 		}
 

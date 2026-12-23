@@ -1,23 +1,23 @@
-=== Sky Addons for Elementor – 160+ Widgets, GSAP Animations, Templates & Theme Builder ===
+=== Sky Addons for Elementor – 119 Widgets, Animations, Templates & Theme Builder ===
 Plugin Name: Sky Addons for Elementor
-Version: 4.3.3
+Version: 4.4.0
 Author: wowDevs
 Author URI: https://wowdevs.com/
 Contributors: wowdevs, bdkoder, mizan42047
-Tags: elementor addons, header footer builder, gsap, animation, templates
+Tags: elementor addons, header footer builder, animation, templates
 Donate link: https://skyaddons.com/pricing/
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.3.3
+Stable tag: 4.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Sky Addons is a powerful Elementor addon with a GSAP animation builder, 160+ widgets, 167+ templates, 2,000+ blocks and a complete Theme Builder.
+Sky Addons is a powerful Elementor addon with an animation builder, 119 widgets, 167+ templates, 2,000+ blocks and a complete Theme Builder.
 
 == Description ==
 
-**Sky Addons for Elementor** is a powerful and essential addon plugin for Elementor with a **GSAP animation builder**, packed with **160+ advanced widgets**, **167+ ready templates**, **2,000+ ready-to-use sections and blocks**, **77 dynamic tags** and a complete **Theme Builder** that covers free **Header, Footer, Single Post, Archive Page, Search Results, 404 Page and Custom Hooks**.
+**Sky Addons for Elementor** is a powerful and essential addon plugin for Elementor with an **animation builder**, packed with **119 advanced widgets**, **167+ ready templates**, **2,000+ ready-to-use sections and blocks**, **77 dynamic tags** and a complete **Theme Builder** that covers free **Header, Footer, Single Post, Archive Page, Search Results, 404 Page and Custom Hooks**.
 
 Build stunning, animated, mobile-ready websites in minutes, no coding required.
 
@@ -26,8 +26,8 @@ https://youtu.be/x_9OuU2K-Ig
 https://youtu.be/vXGWxIYjbzU
 
 **🔥🔥 🚀 Why Choose Sky Addons?**
-✅ **GSAP Animation Builder** for Elementor widgets & sections
-✅ 160+ Advanced **Elementor Widgets**
+✅ **Animation Builder** for Elementor widgets & sections
+✅ 119 Advanced **Elementor Widgets**
 ✅ Full **Theme Builder**: Header, Footer, Single Post, Archive, Search, 404, Custom Hooks
 ✅ 47 **Starter Sites**: full ready websites, imported in one click
 ✅ 167+ Ready **Templates** & 2,000+ **Sections and Blocks**
@@ -39,7 +39,7 @@ https://youtu.be/vXGWxIYjbzU
 ✅ No Coding Required – Fully Visual Editing
 ✅ Friendly & Quick Support
 
-[Live Demo](https://skyaddons.com/) | [160+ Widgets & Extensions](https://skyaddons.com/elementor-widgets/) | [Documentations](https://skyaddons.com/docs/sky-addons/) | [Video Tutorials](https://www.youtube.com/@wowdevs?sub_confirmation=1) | [Support](https://wordpress.org/support/plugin/sky-elementor-addons/) | [Premium](https://skyaddons.com/pricing/) | [Discord Community](https://wowdevs.com/discord)
+[Live Demo](https://skyaddons.com/) | [Widgets & Extensions](https://skyaddons.com/elementor-widgets/) | [Documentations](https://skyaddons.com/docs/sky-addons/) | [Video Tutorials](https://www.youtube.com/@wowdevs?sub_confirmation=1) | [Support](https://wordpress.org/support/plugin/sky-elementor-addons/) | [Premium](https://skyaddons.com/pricing/) | [Discord Community](https://wowdevs.com/discord)
 
 === Animation Builder for Elementor ===
 
@@ -99,17 +99,15 @@ Most Elementor addons stop at more widgets. Sky Addons ships a motion layer: eve
 * **[Momentum Slider](https://skyaddons.com/elementor/momentum-slider-widget/)**, **[Panel Slider](https://skyaddons.com/elementor/panel-slider-widget/)**, **[Advanced Slider](https://skyaddons.com/elementor/advanced-slider-widget/)** and **[Glory Slider](https://skyaddons.com/elementor/glory-slider-widget/)**: four slider models, each with its own motion.
 * **[Showcase Wall](https://skyaddons.com/elementor/showcase-wall-widget/)**, **[Showcase Flow](https://skyaddons.com/elementor/showcase-flow-widget/)**, **[Scrolling Gallery](https://skyaddons.com/elementor/scrolling-gallery-widget/)**, **[Reveal Gallery](https://skyaddons.com/elementor/reveal-gallery-widget/)**, **[Interactive Timeline](https://skyaddons.com/elementor/timeline-widget/)** and **[Circle Hub](https://skyaddons.com/elementor/circle-hub-widget/)** (Pro): scroll-driven sections that hold a page on their own.
 
-**Animation engines.** Free effects use small single-purpose libraries and never load GSAP. Pro scroll and text effects run on GSAP 3 with ScrollTrigger and SplitText, and Smooth Scroll on Lenis, loaded only on pages that use them.
-
 === Elementor Extensions That Upgrade the Widgets You Already Have ===
 
 Every other pack sells you more widgets. Sky Addons extensions attach to the widgets you already own, core Elementor widgets and widgets from other addon plugins: Tilt Effect, Floating Effects, Reveal Effects, Backdrop Filter, Animated Gradient Background, Grid Canvas, Custom Clip Path, Simple Parallax, Sticky, Equal Height and Wrapper Link work on any placeable widget. Button Effects is built for the Elementor Button; Text Animation (Pro) for the Elementor Heading, Text Editor and Button.
 
 * **[Equal Height](https://skyaddons.com/elementor/equal-height-extensions/)** and **[Wrapper Link](https://skyaddons.com/elementor/wrapper-link-extensions/)**: matched card heights and fully clickable sections.
 * **[Display Conditions](https://skyaddons.com/elementor/display-conditions-extensions/)** (Pro): show or hide any element by role, login state, device, browser, date, time or URL parameter.
-* **[Custom Scripts (CSS/JS)](https://skyaddons.com/docs/sky-addons/extensions/custom-scripts-css-js/)** (Pro): CSS and JavaScript per page, site-wide or per element.
+* **[Custom Scripts (CSS/JS)](https://skyaddons.com/docs/sky-addons/extensions/custom-scripts-css-js/)**: CSS and JavaScript site-wide or on the pages you choose. Code per element, inside the Elementor editor, needs Pro.
 
-=== 120+ Elementor Widgets ===
+=== 119 Elementor Widgets ===
 
 Every widget has a live demo and documentation in the [full catalogue](https://skyaddons.com/elementor-widgets/). These are the ones that usually need a separate plugin:
 
@@ -196,14 +194,14 @@ Elementor and Elementor Pro, WooCommerce, Easy Digital Downloads, ACF, WPML, Con
 
 === Free and Pro ===
 
-84 of the 160+ elements are free, with no watermark, no locked style tab and no editor nag. [Sky Addons Pro](https://skyaddons.com/pricing/) adds the other 76, including the GSAP scroll and text animations. [Compare free and Pro](https://skyaddons.com/free-vs-pro/).
+84 of the 160+ elements are free, with no watermark and no locked style tab. [Sky Addons Pro](https://skyaddons.com/pricing/) adds the other 76, including the GSAP scroll and text animations. [Compare free and Pro](https://skyaddons.com/free-vs-pro/).
 
 https://youtu.be/3qv5FfTVcbk
 
 == Frequently Asked Questions ==
 
 = What is Sky Addons for Elementor? =
-Sky Addons is an Elementor addons plugin by wowDevs with 160+ elements: 120+ widgets, 40+ extensions and features, an animation builder, a free theme builder, 77 dynamic tags and a templates library. 84 elements are free; 76 are Pro. It works with the free version of Elementor.
+Sky Addons is an Elementor addons plugin by wowDevs with 160+ elements: 119 widgets, 40+ extensions and features, an animation builder, a free theme builder, 77 dynamic tags and a templates library. 84 elements are free; 76 are Pro. It works with the free version of Elementor.
 
 = How do I add animation to Elementor widgets without code? =
 Install Sky Addons and open any widget: Tilt Effect, Floating Effects, Reveal Effects, Ripples, Simple Parallax, Animated Gradient Background, Gradient Text, Grid Canvas and Sticky appear as controls in the free plugin, and Button Effects on the Elementor Button. Pro adds Scroll Stack, Scroll Fill, Text Animation, Element Parallax, Background Parallax, Background Reveal, Image Curtain, Cursor Effects, Particles and Confetti. No CSS, no keyframes, no JavaScript.
@@ -236,7 +234,7 @@ Yes. The free plugin includes 22 WooCommerce dynamic tags. Pro adds WooCommerce 
 No. Every widget, extension and integration has its own switch, and a disabled module never registers, so its CSS and JavaScript are never enqueued. Asset Manager loads per-widget assets only where a widget is used, and the free plugin loads no GSAP.
 
 = Is the free version limited? =
-84 of the 160+ elements are free, with no watermark, no locked style tab and no editor nag. Pro adds the other 76. See the [free vs Pro comparison](https://skyaddons.com/free-vs-pro/).
+84 of the 160+ elements are free, with no watermark and no locked style tab. Pro adds the other 76. See the [free vs Pro comparison](https://skyaddons.com/free-vs-pro/).
 
 = What are the dynamic tags? =
 77 tags that fill any Elementor control from post, site, archive, term, user, search, URL, image, WooCommerce or ACF data, with fallbacks. They appear in Elementor's own dynamic picker.
@@ -251,83 +249,81 @@ Through the Patchstack Vulnerability Disclosure Program. The Patchstack team val
 [https://skyaddons.com/docs/sky-addons/](https://skyaddons.com/docs/sky-addons/)
 
 = How do I get support? =
-Ask on the WordPress.org support forum, or contact us at https://wowdevs.com/support/
+https://wordpress.org/support/plugin/sky-elementor-addons/#new-topic-0
 
 = How can I contribute? =
 Development happens on GitHub: [Sky Addons repository](https://github.com/wowdevs-public/sky-elementor-addons).
 
 == External Services ==
 
-This plugin connects to the external services described below. No data is ever sent without a clear user action or explicit opt-in.
+This plugin can connect to the services below. Each entry says when it connects and what is sent. A service you do not use is never contacted.
 
-= 1. Templates Library (skyaddons.com) =
+= 1. Templates Library (skyaddons.com, templates.skyaddons.com) =
 
-**What it does:** Loads the list and content of pre-designed Elementor templates so you can insert them into your pages.
+Loads the list of Elementor templates and downloads the one you insert, with its images.
 
-**When it connects:** Only when you open the **Templates Library** panel inside the Elementor editor. No request is made on the frontend or outside the editor.
+**When:** When you open or reload the **Templates Library** in the Elementor editor, and when you insert a template. Never on the frontend.
+**Data sent:** Your site URL. Inserting a template also sends your site language and the Sky Addons version.
+**Addresses:** https://skyaddons.com/wp-json/templates-library/v1/data/ and https://templates.skyaddons.com/
+Operated by wowDevs: [Terms](https://wowdevs.com/terms/), [Privacy Policy](https://wowdevs.com/privacy-policy/)
 
-**Data sent:** Your site URL and the library request — no personal data.
+= 2. Starter Sites (templates, starter, services and wellness.skyaddons.com) =
 
-**Service:** Sky Addons Templates Library, operated by wowDevs.
-Service URL: https://skyaddons.com/
-API endpoint: https://skyaddons.com/wp-json/templates-library/v1/data/
-Privacy Policy: https://wowdevs.com/privacy-policy/
-Terms of Service: https://wowdevs.com/terms-and-conditions/
+Lists the ready websites and downloads the one you import.
 
-= 2. Starter Sites (templates.skyaddons.com) =
+**When:** Only when an administrator opens **Sky Addons → Starter Sites** (list cached 12 hours) or clicks Import. The website comes from templates.skyaddons.com and its images from its demo site. Never on the frontend.
+**Data sent:** Standard request headers, which include your site URL.
+**Addresses:** https://templates.skyaddons.com/starter-sites/index.json, https://starter.skyaddons.com/, https://services.skyaddons.com/, https://wellness.skyaddons.com/
+Operated by wowDevs: [Terms](https://wowdevs.com/terms/), [Privacy Policy](https://wowdevs.com/privacy-policy/)
 
-**What it does:** Lists the ready websites and downloads the one you choose to import.
+= 3. Usage data, opt-in (dashboard.wowdevs.com) =
 
-**When it connects:** Only when an administrator opens **Sky Addons → Starter Sites** (list cached 12 hours) or clicks Import, which downloads that website and its images from skyaddons.com and the free plugins and Hello Elementor theme it needs from WordPress.org. Never on the frontend.
+Sends a short report about the site, so we know which versions and plugins to support.
 
-**Data sent:** Standard request headers, which include your site URL. No personal data.
-
-**Service:** Sky Addons Starter Sites, operated by wowDevs.
-Service URL: https://templates.skyaddons.com/starter-sites/index.json
-Privacy Policy: https://wowdevs.com/privacy-policy/
-Terms of Service: https://wowdevs.com/terms-and-conditions/
-
-= 3. Usage Analytics / Data Insights (dashboard.wowdevs.com) =
-
-**What it does:** Sends non-sensitive plugin usage data to help improve the plugin. This is part of the optional Data Insights program powered by the DCI SDK.
-
-**When it connects:** **Only if you explicitly opt in** when prompted. No data is ever sent without your consent. You can opt out at any time from the Sky Addons dashboard.
-
-**Data sent:** Plugin version, WordPress version, active theme, site language, and similar non-personal environment data. No passwords, user content, or personally identifiable information is transmitted.
-
-**Service:** wowDevs Data Insights, operated by wowDevs.
-Service URL: https://dashboard.wowdevs.com/
-API endpoint: https://dashboard.wowdevs.com/wp-json/dci/v1/data-insights
-Privacy Policy: https://wowdevs.com/privacy-policy/
-Terms of Service: https://wowdevs.com/terms-and-conditions/
+**When:** Never, unless an administrator agrees in the notice or turns on **Sky Addons → Advanced → Privacy → Share Usage Data**. Off by default. When on, it sends one report a month. Turn the same switch off to stop it.
+**Data sent:** The site admin email address, the site URL, the Sky Addons, WordPress and PHP versions, the site language, whether the site is a multisite, the name and version of the active theme, and the name, version and file name of the active plugins. We may email you about Sky Addons. No passwords, visitor data or content.
+**Address:** https://dashboard.wowdevs.com/wp-json/dci/v1/data-insights
+Operated by wowDevs: [Terms](https://wowdevs.com/terms/), [Privacy Policy](https://wowdevs.com/privacy-policy/)
 
 = 4. Google Sheets (docs.google.com) =
 
-**What it does:** Reads the contents of a Google Sheet you choose, so the Table widget can display it.
+Reads a Google Sheet you choose, so the Table widget can display it.
 
-**When it connects:** Only when you build a Table widget and set its Data Source to **Google Sheet** and provide a sheet link. The request is made from your server when the page is rendered, and the result is cached for the lifetime you choose in the widget (1 hour by default). No request is made if you do not use this source. No API key or Google account connection is required.
+**When:** Only when a Table widget uses **Google Sheet** as its Data Source. Your server asks for the sheet when the page is rendered and caches it (1 hour by default).
+**Data sent:** The spreadsheet ID, the sheet tab and cell range if you enter them, and standard request headers.
+**Address:** https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv
+Operated by Google LLC: [Terms](https://policies.google.com/terms), [Privacy Policy](https://policies.google.com/privacy)
 
-**Data sent:** The spreadsheet ID, and the sheet tab and cell range if you enter them. Your server's usual outbound request headers are included. No personal data, site content or user data is sent.
+= 5. Remote CSV and changelog files (addresses you supply) =
 
-**Data received:** The sheet contents, as CSV.
+Downloads the file at the address you enter, for the Table widget (**CSV URL**) or the Changelog widget.
 
-**Service:** Google Sheets, operated by Google LLC. The sheet must be shared as "Anyone with the link can view" for this to work.
-Service URL: https://docs.google.com/
-Endpoint used: https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv
-Privacy Policy: https://policies.google.com/privacy
-Terms of Service: https://policies.google.com/terms
+**When:** Only when you use one of these widgets with a remote address. Your server makes the request and can cache the file.
+**Data sent:** Standard request headers.
+Operated by whoever hosts the address you enter. Their terms and privacy policy apply.
 
-= 5. Remote CSV files (address you supply) =
+= 6. Instagram (graph.instagram.com) =
 
-**What it does:** Downloads a CSV file from a web address you enter, so the Table widget can display it.
+Renews the Instagram access token you saved, so it does not expire.
 
-**When it connects:** Only when you build a Table widget, set its Data Source to **CSV URL (Remote)** and enter an address. The request is made from your server when the page is rendered, and the result is cached for the lifetime you choose in the widget (1 hour by default). No request is made if you do not use this source.
+**When:** Only if you save a token under **Sky Addons → API Settings** (the field needs Sky Addons Pro). Your server checks it daily and renews it when it expires within 10 days. Remove the token to stop it.
+**Data sent:** The access token.
+**Address:** https://graph.instagram.com/refresh_access_token
+Operated by Meta Platforms, Inc.: [Terms](https://help.instagram.com/581066165581870), [Platform Terms](https://developers.facebook.com/terms/), [Privacy Policy](https://privacycenter.instagram.com/policy)
 
-**Data sent:** Nothing beyond the request for the file itself.
+= 7. YouTube, Vimeo and Dailymotion =
 
-**Data received:** The contents of the CSV file.
+Play a video you add to a widget or extension, such as Video Player, Advanced Slider, Glory Slider or Video Link.
 
-**Service:** Whichever third party hosts the address you enter — this plugin does not choose it and has no relationship with it. Their privacy policy and terms are the ones that apply. Requests are made with WordPress's safe HTTP function, so addresses on your own private network are blocked.
+**When:** Only on pages where you add such a video. The visitor's browser loads the player or thumbnail. For a Vimeo video without your own image, your server also asks vimeo.com for the thumbnail address.
+**Data sent:** The visitor's IP address, browser details and the page address. The service may set cookies.
+YouTube, Google LLC (youtube.com, youtube-nocookie.com, img.youtube.com, i.ytimg.com): [Terms](https://www.youtube.com/t/terms), [Privacy Policy](https://policies.google.com/privacy)
+Vimeo.com, Inc. (vimeo.com, player.vimeo.com, vimeocdn.com): [Terms](https://vimeo.com/terms), [Privacy Policy](https://vimeo.com/privacy)
+Dailymotion SA (dailymotion.com, dmcdn.net): [Terms](https://legal.dailymotion.com/en/terms-of-use/), [Privacy Policy](https://legal.dailymotion.com/en/privacy-policy/)
+
+= 8. WordPress.org =
+
+Downloads the free plugins and the Hello Elementor theme a Starter Site needs, only when an administrator imports one or installs its plugins. Sends the standard WordPress.org install request. [Terms and privacy](https://wordpress.org/about/privacy/)
 
 == Installation ==
 
@@ -346,13 +342,35 @@ There are a few installation & set-up options for this plugin.
 
 [**👉 How to Install Sky Addons For Elementor**](https://skyaddons.com/docs/sky-addons/installation/)
 
-== Source Code ==
+= Source Code =
+
 Development happens on GitHub:
 [https://github.com/wowdevs-public/sky-elementor-addons](https://github.com/wowdevs-public/sky-elementor-addons)
 
+The `src` folder there holds the readable source of the files in `assets` and `build`. Run `npm install` and `npm run build` to build them.
+
+Third-party libraries in `assets/vendor`, with their source code:
+
+* Accordion 4.0.0 (MIT): https://github.com/michu2k/Accordion
+* anime.js 5.1.0 (MIT): https://github.com/juliangarnier/anime
+* Granim.js 2.0.0 (MIT): https://github.com/sarcadass/granim.js
+* Image Compare Viewer 1.6.2 (MIT): https://github.com/kylewetton/image-compare-viewer
+* jquery-match-height 0.7.2 (MIT): https://github.com/liabru/jquery-match-height
+* jQuery Ripples 0.6.3 (MIT): https://github.com/sirxemic/jquery.ripples
+* Momentum Slider (MIT): https://github.com/lmgonzalves/momentum-slider
+* Morphext 2.4.7 (MIT): https://github.com/MrSaints/Morphext
+* PDFObject 2.3.1 (MIT): https://github.com/pipwerks/PDFObject
+* Plyr 3.8.5 (MIT): https://github.com/sampotts/plyr
+* Popper 2.11.8 (MIT): https://github.com/floating-ui/floating-ui/tree/v2.x
+* simpleParallax 7.0.0 (MIT): https://github.com/geosigno/simpleParallax.js
+* Slinky (MIT): https://github.com/alizahid/slinky
+* Tippy.js 6.3.7 (MIT): https://github.com/atomiks/tippyjs
+* Tocbot 4.36.8 (MIT): https://github.com/tscanlin/tocbot
+* Typed.js 3.0.0 (GPL-3.0): https://github.com/mattboldt/typed.js
+
 == Screenshots ==
 
-1. Sky Addons for Elementor: 160+ elements, 120+ widgets, 40+ extensions and features, 167+ ready templates and 2,000+ ready sections and blocks.
+1. Sky Addons for Elementor: 160+ elements, 119 widgets, 40+ extensions and features, 167+ ready templates and 2,000+ ready sections and blocks.
 2. Six of the 27 extensions on real pages: tilt, image curtain, cursor effects, background parallax, gradient text and grid canvas.
 3. The full catalogue: 160 elements, searchable and filterable by category, with a live demo on every card.
 4. Whole sections from one widget each: Showcase Wall, Horizontal Scroll, Interactive Timeline and Circle Hub.
@@ -377,6 +395,36 @@ Development happens on GitHub:
 23. Every demo page is a real page built with Sky Addons, and every one of them can be imported and edited.
 
 == Changelog ==
+
+= 4.4.0 [17th December 2026] =
+
+* Fixed: Unauthenticated shortcode execution via comment name & text (Post Comments) (Thanks to Santh)
+* Fixed: Earlier shortcode fixes could be bypassed (Request Parameter, Search Query & Archive Title dynamic tags)
+* Fixed: Shortcodes in user profile fields could run (User Info, User Meta, Post Author, Archive & ACF Text tags)
+* Fixed: Comments of a private post could be shown through a custom post ID (Post Comments)
+* Added: AJAX category & custom taxonomy filter tabs with AJAX pagination (Loop Grid) (Thanks to Namneesh Bharti)
+* Added: Filter default tab, hide "All", post counts, top-level only, no-results text and shareable tab URL (Loop Grid)
+* Added: Filter "+N more" toggle with per-device visible tab limit, auto-applied on mobile (Loop Grid)
+* Added: CAPTCHA settings (Turnstile / reCAPTCHA v3) can now protect Form Builder forms (Pro)
+* Fixed: Switcher Bar background & border stretched full width instead of wrapping the buttons (Content Switcher)
+* Fixed: Filled and Font Awesome arrow icons were invisible (Momentum Slider)
+* Improved: License page shows when the license is set in wp-config.php (Pro)
+* Added: Mega menu templates are now free (Nav Menu)
+* Added: Show Content, gradient Direction and reveal CSS Selector are now free (Panel Slider & 2 extensions)
+* Added: Switch to start or stop sharing usage data, off by default (Sky Addons > Advanced > Privacy)
+* Removed: Twitter / X key fields from API Settings, no widget used them
+* Removed: Dashboard news widget, deactivation survey and the old data collection notice
+* Fixed: Inserting a template no longer passes other plugins' request data, such as a license key, to our server
+* Fixed: Table was shown as a Pro widget in the dashboard, it is free
+* Fixed: Duplicator now checks the permission for the exact post it copies
+* Fixed: SVG upload now also needs the unfiltered_html permission (SVG Support)
+* Improved: Vimeo thumbnails come from Vimeo itself (Video Player & Glory Slider)
+* Improved: Dashboard icon styles load on the Sky Addons screen only
+* Fixed: Starter Sites now also checks the theme and plugin permissions of the user
+* Fixed: Floating Effects and Grid Canvas always close their output buffer
+* Improved: Data from the template library, remote tables and changelogs is sanitized before it is saved
+* Improved: Sale banner shows on the Sky Addons screen only
+* Improved: Updated anime.js, Typed.js, Popper, Tippy.js, Plyr and 5 more libraries to current versions
 
 = 4.3.3 [7th December 2026] =
 

@@ -10,7 +10,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST routes of the Starter Sites screen: `skyaddons/v1/starter-sites/*`.
  *
- * Every route needs `manage_options`. The dashboard sends the `wp_rest` nonce,
+ * Every route needs `manage_options`. Routes that change the theme or install plugins
+ * also need the matching WordPress capability. The dashboard sends the `wp_rest` nonce,
  * which WordPress checks before it accepts the cookie login.
  */
 class Rest_Controller {
@@ -27,10 +28,10 @@ class Rest_Controller {
 		$routes = [
 			'/kits'         => [ WP_REST_Server::READABLE, 'get_kits' ],
 			'/requirements' => [ WP_REST_Server::READABLE, 'get_requirements' ],
-			'/install'      => [ WP_REST_Server::CREATABLE, 'install_plugin' ],
-			'/import'       => [ WP_REST_Server::CREATABLE, 'start_import' ],
-			'/import/step'  => [ WP_REST_Server::CREATABLE, 'run_step' ],
-			'/remove'       => [ WP_REST_Server::CREATABLE, 'remove_import' ],
+			'/install'      => [ WP_REST_Server::CREATABLE, 'install_plugin', 'plugins_permissions_check' ],
+			'/import'       => [ WP_REST_Server::CREATABLE, 'start_import', 'import_permissions_check' ],
+			'/import/step'  => [ WP_REST_Server::CREATABLE, 'run_step', 'import_permissions_check' ],
+			'/remove'       => [ WP_REST_Server::CREATABLE, 'remove_import', 'theme_permissions_check' ],
 			'/keep'         => [ WP_REST_Server::CREATABLE, 'keep_import' ],
 		];
 
@@ -41,7 +42,7 @@ class Rest_Controller {
 				[
 					'methods'             => $config[0],
 					'callback'            => [ $this, $config[1] ],
-					'permission_callback' => [ $this, 'permissions_check' ],
+					'permission_callback' => [ $this, isset( $config[2] ) ? $config[2] : 'permissions_check' ],
 				]
 			);
 		}
@@ -49,6 +50,28 @@ class Rest_Controller {
 
 	public function permissions_check() {
 		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Installing and activating a plugin.
+	 */
+	public function plugins_permissions_check() {
+		return $this->permissions_check() && current_user_can( 'install_plugins' ) && current_user_can( 'activate_plugins' );
+	}
+
+	/**
+	 * Removing an import can switch the theme back.
+	 */
+	public function theme_permissions_check() {
+		return $this->permissions_check() && current_user_can( 'switch_themes' );
+	}
+
+	/**
+	 * An import activates Hello Elementor, and installs it when it is missing.
+	 */
+	public function import_permissions_check() {
+		return $this->theme_permissions_check()
+			&& ( wp_get_theme( Requirements::THEME )->exists() || current_user_can( 'install_themes' ) );
 	}
 
 	public function get_kits( WP_REST_Request $request ) {

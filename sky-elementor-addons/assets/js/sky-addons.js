@@ -35,7 +35,7 @@ var widgetAdvancedAccordion = function ($scope, $) {
         duration:     $settings.duration,
         showMultiple: $settings.showMultiple,
         collapse:     $settings.collapse,
-        elementClass: 'sa-ac-item',
+        itemClass:    'sa-ac-item',
         triggerClass: 'sa-ac-trigger',
         panelClass:   'sa-ac-panel',
         activeClass:  'is-active',
@@ -319,7 +319,8 @@ var widgetAnimatedHeading = function ($scope, $) {
             // escaped markup so a title like <img onerror> renders as text, not HTML.
             var $morph = $('#' + selector);
             $morph.text($morph.html());
-            $morph.Morphext($settings);
+            // loop 0 = never stop, activeClass keeps its default `active` class off the page.
+            $morph.Morphext($.extend({ loop: 0, activeClass: 'sa-morphext-active' }, $settings));
         } else if ('highlight' === style) {
             saHighlight('#' + selector, $settings);
         } else if ('glitch' === style) {
@@ -1616,6 +1617,285 @@ var widgetGlorySlider = function ($scope, $) {
 	// `sa-swiper-global-carousel`, which is what that handler looks for.
 	jQuery(window).on('elementor/frontend/init', function () {
 		elementorFrontend.hooks.addAction('frontend/element_ready/sky-loop-carousel.default', widgetGlobalCarousel);
+	});
+
+}(jQuery, window.elementorFrontend));
+
+;(function ($, elementor) {
+	'use strict';
+
+	function parsePageFromHref(href) {
+		if (!href) {
+			return 1;
+		}
+
+		var match = href.match(/\/page\/(\d+)(?:\/|$|\?|#)/) || href.match(/[?&](?:paged|page)=(\d+)/);
+		var page  = match ? parseInt(match[1], 10) : 1;
+
+		return page > 0 ? page : 1;
+	}
+
+	// Slugs of non-Latin terms are stored percent-encoded; the URL should hold the readable text.
+	function decodeSlug(slug) {
+		try {
+			return decodeURIComponent(slug || '');
+		} catch (e) {
+			return slug || '';
+		}
+	}
+
+	var widgetLoopGrid = function ($scope, $) {
+		var $filter = $scope.find('.sa-loop-grid-filter').first();
+		var $grid   = $scope.find('.sa-loop-grid').first();
+
+		if (!$filter.length || !$grid.length) {
+			return;
+		}
+
+		var elementId = $scope.data('id');
+		var $toggle   = $filter.children('.sa-loop-grid-filter-toggle');
+
+		// ── Visible limit (per device via the --sa-lgf-limit CSS var) ─────────
+		function readLimit() {
+			var value = parseInt(window.getComputedStyle($filter[0]).getPropertyValue('--sa-lgf-limit'), 10);
+			return value > 0 ? value : 0;
+		}
+
+		function updateToggleText() {
+			if (!$toggle.length) {
+				return;
+			}
+
+			var expanded = $filter.hasClass('is-expanded');
+			var hidden   = $filter.children('.sa-loop-grid-filter-item.sa-is-collapsed').length;
+			var text     = expanded
+				? ($toggle.attr('data-less') || '')
+				: ($toggle.attr('data-more') || '').split('{count}').join(String(hidden));
+
+			$toggle.attr('aria-expanded', expanded ? 'true' : 'false').text(text);
+		}
+
+		function applyLimit() {
+			var limit  = readLimit();
+			var hidden = 0;
+
+			// "All" (data-term 0) and the active tab never collapse.
+			$filter.children('.sa-loop-grid-filter-item').not('[data-term="0"]').each(function (index) {
+				var collapse = limit > 0 && index >= limit && !$(this).hasClass('is-active');
+				$(this).toggleClass('sa-is-collapsed', collapse);
+				hidden += collapse ? 1 : 0;
+			});
+
+			$toggle.toggleClass('sa-is-hidden', 0 === hidden);
+			updateToggleText();
+		}
+
+		function toggleMore() {
+			$filter.toggleClass('is-expanded');
+			updateToggleText();
+		}
+
+		$filter
+			.off('.saLoopGridToggle')
+			.on('click.saLoopGridToggle', '.sa-loop-grid-filter-toggle', toggleMore)
+			.on('keydown.saLoopGridToggle', '.sa-loop-grid-filter-toggle', function (e) {
+				if ('Enter' === e.key || ' ' === e.key) {
+					e.preventDefault();
+					toggleMore();
+				}
+			});
+
+		var resizeTimer = null;
+		var resizeNs    = 'resize.saLoopGrid' + elementId;
+
+		$(window).off(resizeNs).on(resizeNs, function () {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(applyLimit, 150);
+		});
+
+		applyLimit();
+
+		if (window.elementorFrontend && elementorFrontend.isEditMode()) {
+			return;
+		}
+
+		// ── AJAX filtering ────────────────────────────────────────────────────
+		var settings = $filter.data('settings');
+		var postId   = $scope.closest('[data-elementor-id]').data('elementor-id');
+
+		if (!settings || !settings.ajaxUrl || !postId || !elementId) {
+			return;
+		}
+
+		var urlKey      = settings.urlKey || '';
+		var defaultTerm = parseInt(settings.defaultTerm, 10) || 0;
+		var $initial    = $filter.children('.sa-loop-grid-filter-item.is-active').first();
+		var activeTerm  = $initial.length ? (parseInt($initial.attr('data-term'), 10) || 0) : 0;
+		var currentXhr  = null;
+		// Own pagination only: a Loop Grid inside the loop template prints its own list.
+		var paginationSel = '.sa-post-pagination[data-widget-id="' + elementId + '"]';
+
+		function setActiveButton($btn) {
+			$filter.children('.sa-loop-grid-filter-item').removeClass('is-active').attr('aria-pressed', 'false');
+			$btn.addClass('is-active').attr('aria-pressed', 'true');
+			applyLimit();
+		}
+
+		function findTab(termId) {
+			return $filter.children('.sa-loop-grid-filter-item').filter(function () {
+				return (parseInt($(this).attr('data-term'), 10) || 0) === termId;
+			}).first();
+		}
+
+		// Compare values, never build a selector from URL text.
+		function findTabBySlug(slug) {
+			return $filter.children('.sa-loop-grid-filter-item').filter(function () {
+				return decodeSlug($(this).attr('data-slug')) === slug;
+			}).first();
+		}
+
+		function pushUrl($btn) {
+			if (!urlKey || !window.history || !window.history.pushState || !window.URL) {
+				return;
+			}
+
+			var termId = parseInt($btn.attr('data-term'), 10) || 0;
+			var url    = new URL(window.location.href);
+
+			if (termId === defaultTerm) {
+				url.searchParams.delete(urlKey);
+			} else {
+				// "All" while a Default Tab exists → empty value.
+				url.searchParams.set(urlKey, 0 === termId ? '' : decodeSlug($btn.attr('data-slug')));
+			}
+
+			window.history.pushState({ saLoopGrid: elementId }, '', url.toString());
+		}
+
+		function loadPage(termId, page, $prevBtn, prevTerm) {
+			if (currentXhr) {
+				currentXhr.abort();
+			}
+
+			$grid.addClass('is-loading').attr('aria-busy', 'true');
+
+			var xhr = $.ajax({
+				url: settings.ajaxUrl,
+				method: 'POST',
+				dataType: 'json',
+				data: {
+					action: 'sky_addons_loop_grid_filter',
+					post_id: postId,
+					element_id: elementId,
+					term_id: termId,
+					page: page
+				}
+			});
+
+			currentXhr = xhr;
+
+			function restore() {
+				if ($prevBtn && $prevBtn.length) {
+					activeTerm = prevTerm;
+					setActiveButton($prevBtn);
+				}
+			}
+
+			xhr.done(function (res) {
+				if (!res || !res.success || !res.data) {
+					restore();
+					return;
+				}
+
+				$grid.html(res.data.html || '');
+				$scope.find(paginationSel).remove();
+
+				if (res.data.pagination) {
+					$grid.after(res.data.pagination);
+				}
+
+				if (window.elementorFrontend && elementorFrontend.elementsHandler) {
+					$grid.find('.elementor-element').each(function () {
+						elementorFrontend.elementsHandler.runReadyTrigger($(this));
+					});
+				}
+
+				var rect = $filter[0].getBoundingClientRect();
+				if (rect.top < 0) {
+					$filter[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+				}
+			}).fail(function (_jqXhr, status) {
+				if ('abort' !== status) {
+					restore();
+				}
+			}).always(function () {
+				if (currentXhr !== xhr) {
+					return;
+				}
+
+				currentXhr = null;
+				$grid.removeClass('is-loading').removeAttr('aria-busy');
+			});
+		}
+
+		function activateItem($btn, fromHistory) {
+			if (!$btn.length) {
+				return;
+			}
+
+			var termId = parseInt($btn.attr('data-term'), 10) || 0;
+
+			if (termId === activeTerm && $btn.hasClass('is-active')) {
+				return;
+			}
+
+			var $prevBtn = $filter.children('.sa-loop-grid-filter-item.is-active');
+			var prevTerm = activeTerm;
+
+			activeTerm = termId;
+			setActiveButton($btn);
+
+			if (!fromHistory) {
+				pushUrl($btn);
+			}
+
+			loadPage(termId, 1, $prevBtn, prevTerm);
+		}
+
+		$filter
+			.off('.saLoopGridFilter')
+			.on('click.saLoopGridFilter', '.sa-loop-grid-filter-item', function () {
+				activateItem($(this), false);
+			})
+			.on('keydown.saLoopGridFilter', '.sa-loop-grid-filter-item', function (e) {
+				if ('Enter' === e.key || ' ' === e.key) {
+					e.preventDefault();
+					activateItem($(this), false);
+				}
+			});
+
+		$scope
+			.off('click.saLoopGridFilter')
+			.on('click.saLoopGridFilter', paginationSel + ' a', function (e) {
+				e.preventDefault();
+				var page = parsePageFromHref($(this).attr('href'));
+				loadPage(activeTerm, page, null, activeTerm);
+			});
+
+		if (urlKey) {
+			var popNs = 'popstate.saLoopGrid' + elementId;
+
+			$(window).off(popNs).on(popNs, function () {
+				var value = new URL(window.location.href).searchParams.get(urlKey);
+				var $btn  = null === value ? findTab(defaultTerm) : findTabBySlug(value);
+
+				activateItem($btn.length ? $btn : findTab(defaultTerm), true);
+			});
+		}
+	};
+
+	jQuery(window).on('elementor/frontend/init', function () {
+		elementorFrontend.hooks.addAction('frontend/element_ready/sky-loop-grid.default', widgetLoopGrid);
 	});
 
 }(jQuery, window.elementorFrontend));
@@ -5309,27 +5589,22 @@ var widgetStellarSlider = function ($scope, $) {
         isBlank = function (v) {
             return '' === v || null === v || undefined === v;
         },
-        // anime.js 3.x resolves an easing name through its Penner table and calls
-        // `.apply` on the result, so an unknown name (CSS names like 'ease-in-out'
-        // from imported or hand-edited data) throws "Cannot read properties of
-        // undefined (reading 'apply')" and kills every handler after it. Map the
-        // CSS names, accept anything anime knows, fall back to the default otherwise.
+        // anime.js 5 names drop the `ease` prefix ('easeInOutSine' -> 'inOutSine'), and an unknown
+        // name silently becomes linear. Saved values and CSS names are mapped here, anything else
+        // falls back to the default.
         CSS_EASING_MAP = {
             'linear': 'linear',
-            'ease': 'easeInOutSine',
-            'ease-in': 'easeInSine',
-            'ease-out': 'easeOutSine',
-            'ease-in-out': 'easeInOutSine'
+            'ease': 'inOutSine',
+            'ease-in': 'inSine',
+            'ease-out': 'outSine',
+            'ease-in-out': 'inOutSine'
         },
-        ANIME_EASING = /^(linear|spring|steps|cubicBezier|ease(In|Out|InOut|OutIn)(Quad|Cubic|Quart|Quint|Sine|Expo|Circ|Back|Bounce|Elastic))(\(.*\))?$/,
+        ANIME_EASING = /^ease(InOut|OutIn|In|Out)(Quad|Cubic|Quart|Quint|Sine|Expo|Circ|Back|Bounce|Elastic)$/,
         normalizeEasing = function (value, fallback) {
-            if (typeof value !== 'string' || '' === value) {
-                return fallback;
-            }
             if (CSS_EASING_MAP[value]) {
                 return CSS_EASING_MAP[value];
             }
-            return ANIME_EASING.test(value) ? value : fallback;
+            return ANIME_EASING.test(value) ? value.charAt(4).toLowerCase() + value.slice(5) : fallback;
         };
     $window.on('elementor/frontend/init', function () {
         var ModuleHandler = elementorModules.frontend.handlers.Base,
@@ -5343,8 +5618,8 @@ var widgetStellarSlider = function ($scope, $) {
 
             getDefaultSettings: function () {
                 return {
-                    direction: 'alternate',
-                    easing: 'easeInOutSine',
+                    alternate: true,
+                    ease: 'inOutSine',
                     loop: true
                 };
             },
@@ -5382,7 +5657,10 @@ var widgetStellarSlider = function ($scope, $) {
 
             onElementChange: debounce(function (prop) {
                 if (prop.indexOf('sa_floating') !== -1) {
-                    this.anime && this.anime.restart();
+                    if (this.anime) {
+                        this.anime.revert();
+                        this.anime = null;
+                    }
                     this.run();
                 }
             }, 400),
@@ -5390,8 +5668,6 @@ var widgetStellarSlider = function ($scope, $) {
             run: function () {
                 var options = this.getDefaultSettings(),
                     element = this.$element.get(0);
-
-                options.targets = element;
 
                 if (this.settings('enable') !== 'yes') {
                     return;
@@ -5402,11 +5678,20 @@ var widgetStellarSlider = function ($scope, $) {
                     addAxis = function (prop, key, group) {
                         var range = self.axis(key);
                         if (!range) { return; }
-                        options[prop] = {
-                            value: range,
-                            duration: self.settings(group + '_duration.size'),
-                            delay: self.settings(group + '_delay.size') || 0
-                        };
+                        var delay = self.settings(group + '_delay.size') || 0,
+                            move = {
+                                to: range[1],
+                                duration: self.settings(group + '_duration.size') || 1000
+                            };
+
+                        // The delay is a resting keyframe, so it repeats in every loop. anime.js 5
+                        // runs a `delay` only once, before the first loop.
+                        if (delay) {
+                            options[prop] = [{ from: range[0], to: range[0], duration: delay }, move];
+                        } else {
+                            move.from = range[0];
+                            options[prop] = move;
+                        }
                     };
 
                 if (this.settings('translate_toggle')) {
@@ -5430,7 +5715,7 @@ var widgetStellarSlider = function ($scope, $) {
                     addAxis('skewY', 'skew_y', 'skew');
                 }
 
-                options.easing = normalizeEasing(this.settings('easing'), options.easing);
+                options.ease = normalizeEasing(this.settings('easing'), options.ease);
 
                 if (
                     this.settings('translate_toggle') ||
@@ -5438,7 +5723,7 @@ var widgetStellarSlider = function ($scope, $) {
                     this.settings('scale_toggle') ||
                     this.settings('skew_toggle')
                 ) {
-                    this.anime = window.anime && window.anime(options);
+                    this.anime = window.SkyAddonsAnime && window.SkyAddonsAnime.animate(element, options);
                 }
 
             }
@@ -5478,6 +5763,119 @@ var widgetStellarSlider = function ($scope, $) {
                 func.apply(context, args);
             }
         };
+    };
+
+    // 'easeInOutQuint' -> 'inOutQuint', the anime.js 5 name.
+    var easeName = function (value) {
+        return /^ease(InOut|OutIn|In|Out)[A-Z][a-z]+$/.test(value)
+            ? value.charAt(4).toLowerCase() + value.slice(5)
+            : 'inOutQuint';
+    };
+
+    /**
+     * Covers an element with colored layers, then uncovers it.
+     * Based on RevealFx by Codrops (https://tympanus.net/codrops/, MIT License), with layers.
+     */
+    var RevealFx = function (el, options) {
+        this.el = el;
+        this.options = options;
+        this.revealLayers = [];
+        this._layout();
+    };
+
+    RevealFx.prototype._layout = function () {
+        var settings = this.options.revealSettings,
+            count = this.options.layers,
+            size = 100 / count,
+            isColumn = 'tb' === settings.direction || 'bt' === settings.direction,
+            position = window.getComputedStyle(this.el).position;
+
+        if (['fixed', 'absolute', 'relative'].indexOf(position) === -1) {
+            this.el.style.position = 'relative';
+        }
+
+        this.content = document.createElement('div');
+        this.content.className = 'block-revealer__content';
+        this.content.innerHTML = this.el.innerHTML;
+        if (this.options.isContentHidden) {
+            this.content.style.opacity = 0;
+        }
+
+        this.el.innerHTML = '';
+        this.el.appendChild(this.content);
+        this.el.classList.add('block-revealer');
+
+        for (var i = 0; i < count; i++) {
+            var layer = document.createElement('div');
+            layer.className = 'block-revealer__element';
+            Object.assign(layer.style, {
+                position: 'absolute',
+                top: isColumn ? '0%' : (i * size) + '%',
+                left: isColumn ? (i * size) + '%' : '0%',
+                width: isColumn ? size + '%' : '100%',
+                height: isColumn ? '100%' : (size + 0.5) + '%',
+                color: '#fff',
+                backgroundColor: settings.bgColors[i] || '#111111',
+                opacity: 0,
+                pointerEvents: 'none',
+                zIndex: 0
+            });
+            this.revealLayers.push(layer);
+            this.el.appendChild(layer);
+        }
+    };
+
+    RevealFx.prototype.reveal = function () {
+        var anime = window.SkyAddonsAnime,
+            self = this,
+            settings = this.options.revealSettings,
+            layers = this.revealLayers,
+            origins = {
+                lr: ['0 50%', '100% 50%'],
+                rl: ['100% 50%', '0 50%'],
+                tb: ['50% 0', '50% 100%'],
+                bt: ['50% 100%', '50% 0']
+            },
+            origin = origins[settings.direction] || origins.lr,
+            axis = 'tb' === settings.direction || 'bt' === settings.direction ? 'scaleY' : 'scaleX';
+
+        if (this.isAnimating) {
+            return;
+        }
+
+        // Never leave the content hidden when the library is missing.
+        if (!anime) {
+            settings.onHalfway(this.content);
+            return;
+        }
+
+        this.isAnimating = true;
+
+        var play = function (from, to, onComplete) {
+            var options = {
+                duration: settings.duration,
+                delay: anime.stagger(settings.delay),
+                ease: easeName(settings.easing),
+                onComplete: onComplete
+            };
+            options[axis] = { from: from, to: to };
+            anime.animate(layers, options);
+        };
+
+        layers.forEach(function (layer) {
+            layer.style.transformOrigin = origin[0];
+            layer.style.opacity = 1;
+        });
+
+        play(0, 1, function () {
+            layers.forEach(function (layer) {
+                layer.style.transformOrigin = origin[1];
+            });
+            settings.onHalfway(self.content);
+            play(1, settings.coverArea / 100, function () {
+                self.isAnimating = false;
+            });
+        });
     };
 
     $window.on('elementor/frontend/init', function () {

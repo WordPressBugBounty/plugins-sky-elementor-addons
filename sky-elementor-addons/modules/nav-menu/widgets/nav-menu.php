@@ -174,7 +174,7 @@ class Nav_Menu extends Widget_Base {
 		$repeater->add_control(
 			'menu_dynamic_content',
 			[
-				'label'     => esc_html__( 'Dynamic Content?', 'sky-elementor-addons' ) . sky_addons_control_indicator_pro(),
+				'label'     => esc_html__( 'Dynamic Content?', 'sky-elementor-addons' ),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'   => '',
 				'label_on'  => esc_html__( 'Yes', 'sky-elementor-addons' ),
@@ -776,7 +776,7 @@ class Nav_Menu extends Widget_Base {
 		$this->start_controls_section(
 			'section_mega_menu_style',
 			[
-				'label'     => esc_html__( 'Mega Menu Panel', 'sky-elementor-addons' ) . sky_addons_control_indicator_pro(),
+				'label'     => esc_html__( 'Mega Menu Panel', 'sky-elementor-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 'menu_type' => 'custom' ],
 			]
@@ -1589,8 +1589,7 @@ class Nav_Menu extends Widget_Base {
 			}
 
 			$has_children = $this->nav_has_children( $items, $i, $item_level );
-			// Mega menu is a Pro feature — without Pro the item falls back to its child items.
-			$template_id  = ( true === sky_addons_init_pro() && 'yes' === ( $item['menu_dynamic_content'] ?? '' ) && ! empty( $item['menu_template'] ) ) ? (int) $item['menu_template'] : 0;
+			$template_id  = ( 'yes' === ( $item['menu_dynamic_content'] ?? '' ) && ! empty( $item['menu_template'] ) ) ? (int) $item['menu_template'] : 0;
 			$has_template = $template_id > 0;
 
 			// Build <li> classes
@@ -1695,7 +1694,7 @@ class Nav_Menu extends Widget_Base {
 		$this->add_render_attribute( 'btn_attr', 'aria-expanded', 'false' );
 		?>
 		<div class="sa-hb-wrapper">
-			<button <?php echo $this->get_render_attribute_string( 'btn_attr' ); ?>
+			<button <?php $this->print_render_attribute_string( 'btn_attr' ); ?>
 				data-toggle="offcanvas">
 			<?php
 			if ( isset( $settings['hamburger_icon'] ) && ! empty( $settings['hamburger_icon']['value'] ) ) :
@@ -1731,6 +1730,15 @@ class Nav_Menu extends Widget_Base {
 		if ( Utils::get_placeholder_image_src() === $logo_url ) {
 			$logo_url = '';
 		}
+		// Intrinsic size from the attachment, so the <img> is not "unsized" (PageSpeed / CLS).
+		// The CSS width + height:auto still decide the painted size.
+		$logo_size = [];
+		if ( ! empty( $logo_url ) && ! empty( $settings['hamburger_menu_logo']['id'] ) ) {
+			$logo_src = wp_get_attachment_image_src( (int) $settings['hamburger_menu_logo']['id'], 'full' );
+			if ( $logo_src && ! empty( $logo_src[1] ) && ! empty( $logo_src[2] ) ) {
+				$logo_size = [ (int) $logo_src[1], (int) $logo_src[2] ];
+			}
+		}
 		$logo_link = 'custom' === $settings['hamburger_menu_logo_link']
 			? ( $settings['hamburger_custom_link']['url'] ?? home_url() )
 			: home_url();
@@ -1764,6 +1772,10 @@ class Nav_Menu extends Widget_Base {
 								<?php echo 'custom' === $settings['hamburger_menu_logo_link'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
 								<img src="<?php echo esc_url( $logo_url ); ?>"
 									alt="<?php echo esc_attr__( 'Menu Logo', 'sky-elementor-addons' ); ?>"
+									<?php if ( $logo_size ) : ?>
+									width="<?php echo esc_attr( $logo_size[0] ); ?>"
+									height="<?php echo esc_attr( $logo_size[1] ); ?>"
+									<?php endif; ?>
 									class="sky-logo-img">
 							</a>
 						<?php endif; ?>

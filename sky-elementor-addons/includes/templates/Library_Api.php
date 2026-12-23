@@ -136,12 +136,75 @@ class Library_Api extends Source_Base {
 				return false;
 			}
 
+			$data = self::sanitize_library_data( $data );
+
 			/**
 			 * Update Data when Press Reload
 			 */
-			update_option( self::LIBRARY_OPTION_KEY, $data, 'yes' );
+			update_option( self::LIBRARY_OPTION_KEY, $data, false );
 		}
 		return $data;
+	}
+
+	/**
+	 * Keep only the fields the library uses, each with a known type.
+	 *
+	 * @param array $data Decoded response.
+	 *
+	 * @return array { templates, tags, type_tags }
+	 */
+	private static function sanitize_library_data( array $data ) {
+		$list = static function ( $source, $key ) {
+			return isset( $source[ $key ] ) && is_array( $source[ $key ] ) ? $source[ $key ] : [];
+		};
+		$slugs = static function ( array $values ) {
+			return array_values( array_filter( array_map( 'sanitize_title', array_filter( $values, 'is_scalar' ) ) ) );
+		};
+
+		$clean = [
+			'templates' => [],
+			'tags'      => [],
+			'type_tags' => [],
+		];
+
+		foreach ( $list( $data, 'templates' ) as $template ) {
+			if ( ! is_array( $template ) || empty( $template['template_id'] ) || ! is_scalar( $template['template_id'] ) ) {
+				continue;
+			}
+
+			$text = static function ( $key ) use ( $template ) {
+				return isset( $template[ $key ] ) && is_scalar( $template[ $key ] ) ? sanitize_text_field( (string) $template[ $key ] ) : '';
+			};
+			$url  = static function ( $key ) use ( $template ) {
+				return isset( $template[ $key ] ) && is_string( $template[ $key ] ) ? esc_url_raw( $template[ $key ], [ 'https' ] ) : '';
+			};
+
+			$clean['templates'][] = [
+				'template_id' => absint( $template['template_id'] ),
+				'title'       => $text( 'title' ),
+				'type'        => sanitize_key( $text( 'type' ) ),
+				'thumbnail'   => $url( 'thumbnail' ),
+				'created_at'  => $text( 'created_at' ),
+				'tags'        => $slugs( $list( $template, 'tags' ) ),
+				'is_pro'      => ! empty( $template['is_pro'] ),
+				'liveurl'     => $url( 'liveurl' ),
+				'json_url'    => $url( 'json_url' ),
+			];
+		}
+
+		foreach ( $list( $data, 'tags' ) as $slug => $label ) {
+			if ( is_scalar( $label ) ) {
+				$clean['tags'][ sanitize_title( $slug ) ] = sanitize_text_field( (string) $label );
+			}
+		}
+
+		foreach ( $list( $data, 'type_tags' ) as $type => $tags ) {
+			if ( is_array( $tags ) ) {
+				$clean['type_tags'][ sanitize_key( $type ) ] = $slugs( $tags );
+			}
+		}
+
+		return $clean;
 	}
 
 	/**
@@ -215,21 +278,13 @@ class Library_Api extends Source_Base {
 			'template_version' => SKY_ADDONS_VERSION,
 		];
 
-		/**
-		 * API: Template body args.
-		 *
-		 * Filters the body arguments send with the GET request when fetching the content.
-		 *
-		 * @param array $body_args Body arguments.
-		 */
-
-		$body_args = apply_filters( 'elementor/api/get_templates/body_args', $body );
+		// Never run Elementor's own body_args filter here: Elementor Pro adds its license key to it.
 
 		// Redirects are not followed, so the request cannot be bounced off the allowed hosts.
 		$response = wp_safe_remote_get(
 			$json_url,
 			[
-				'body'               => $body_args,
+				'body'               => $body,
 				'timeout'            => 10,
 				'redirection'        => 0,
 				'reject_unsafe_urls' => true,
